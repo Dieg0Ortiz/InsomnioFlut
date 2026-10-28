@@ -6,6 +6,7 @@ import com.insomnio.entidad.GeneradorPesadillas;
 import com.insomnio.entidad.MuertePorPesadilla;
 import com.insomnio.red.InsomnioRed;
 import com.insomnio.registro.InsomnioBloques;
+import com.insomnio.registro.InsomnioEfectos;
 import com.insomnio.registro.InsomnioEntidades;
 import com.insomnio.registro.InsomnioItems;
 import com.insomnio.registro.InsomnioSonidos;
@@ -28,6 +29,7 @@ public class Insomnio implements ModInitializer {
 	public void onInitialize() {
 		InsomnioConfig.cargar();
 		InsomnioSonidos.inicializar();
+		InsomnioEfectos.inicializar();
 		InsomnioEntidades.inicializar();
 		InsomnioBloques.inicializar();
 		InsomnioItems.inicializar();

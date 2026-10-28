@@ -2,12 +2,11 @@ package com.insomnio.sueno;
 
 import com.insomnio.Insomnio;
 import com.insomnio.config.InsomnioConfig;
-import com.insomnio.red.InsomnioRed;
+import com.insomnio.registro.InsomnioEfectos;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
@@ -17,16 +16,13 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.world.GameRules;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
-/** Contador de insomnio por jugador, niveles, efectos y sincronización con el cliente. */
+/**
+ * Contador de insomnio por jugador, el efecto de estado "Insomnio" y los efectos adicionales.
+ * El contador de días sin dormir aplica el efecto con duración infinita; también puede darse con
+ * {@code /effect} (temporal), y entonces manda el nivel más alto de los dos.
+ */
 public final class Insomnios {
 	public static final int NIVEL_MAX = 3;
-
-	/** Último nivel enviado a cada jugador, para sincronizar solo cuando cambia. */
-	private static final Map<UUID, Integer> NIVEL_ENVIADO = new HashMap<>();
 
 	private Insomnios() {
 	}
@@ -49,26 +45,45 @@ public final class Insomnios {
 		return 0;
 	}
 
+	/** Nivel del efecto Insomnio (0 si no lo tiene). En el cliente solo existe este dato. */
+	public static int nivelEfecto(PlayerEntity jugador) {
+		StatusEffectInstance efecto = jugador.getStatusEffect(InsomnioEfectos.INSOMNIO);
+		return efecto == null ? 0 : Math.min(NIVEL_MAX, efecto.getAmplifier() + 1);
+	}
+
+	/**
+	 * Nivel efectivo: el mayor entre el efecto y el contador. El contador cubre el tick en que la leche
+	 * quita el efecto antes de que se vuelva a aplicar, para que las pesadillas no se desvanezcan.
+	 */
 	public static int getNivel(PlayerEntity jugador) {
-		return nivelDeTicks(getTicks(jugador));
+		return Math.max(nivelEfecto(jugador), nivelDeTicks(getTicks(jugador)));
 	}
 
 	/** Coloca el contador justo al inicio del nivel indicado (comando de debug y Té de Valeriana). */
 	public static void setNivel(ServerPlayerEntity jugador, int nivel) {
 		setTicks(jugador, InsomnioConfig.get().ticksNivel(Math.max(0, Math.min(NIVEL_MAX, nivel))));
-		sincronizar(jugador);
+		jugador.removeStatusEffect(InsomnioEfectos.INSOMNIO);
+		actualizarEfecto(jugador);
 	}
 
 	public static void resetear(ServerPlayerEntity jugador) {
 		setTicks(jugador, 0);
-		sincronizar(jugador);
+		jugador.removeStatusEffect(InsomnioEfectos.INSOMNIO);
 	}
 
-	public static void sincronizar(ServerPlayerEntity jugador) {
-		int nivel = getNivel(jugador);
-		Integer anterior = NIVEL_ENVIADO.put(jugador.getUuid(), nivel);
-		if (anterior == null || anterior != nivel) {
-			InsomnioRed.enviarNivel(jugador, nivel);
+	/** Mantiene el efecto infinito al nivel que marca el contador, sin pisar un efecto temporal más alto. */
+	public static void actualizarEfecto(ServerPlayerEntity jugador) {
+		int contador = nivelDeTicks(getTicks(jugador));
+		StatusEffectInstance actual = jugador.getStatusEffect(InsomnioEfectos.INSOMNIO);
+		if (actual != null) {
+			int nivelActual = actual.getAmplifier() + 1;
+			if (actual.isInfinite() ? nivelActual == contador : nivelActual >= contador) {
+				return;
+			}
+			jugador.removeStatusEffect(InsomnioEfectos.INSOMNIO);
+		}
+		if (contador > 0) {
+			jugador.addStatusEffect(new StatusEffectInstance(InsomnioEfectos.INSOMNIO, StatusEffectInstance.INFINITE, contador - 1, false, false, true));
 		}
 	}
 
@@ -76,24 +91,14 @@ public final class Insomnios {
 		ServerLifecycleEvents.SERVER_STARTED.register(Insomnios::configurarMundo);
 		ServerTickEvents.END_SERVER_TICK.register(Insomnios::tick);
 
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-			NIVEL_ENVIADO.remove(handler.player.getUuid());
-			sincronizar(handler.player);
-		});
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> NIVEL_ENVIADO.remove(handler.player.getUuid()));
-
 		// Morir resetea el contador (el jugador nuevo no copia el valor); volver del End sí lo conserva.
 		ServerPlayerEvents.COPY_FROM.register((viejo, nuevo, vivo) -> {
 			if (vivo) {
 				setTicks(nuevo, getTicks(viejo));
 			}
 		});
-		ServerPlayerEvents.AFTER_RESPAWN.register((viejo, nuevo, vivo) -> {
-			NIVEL_ENVIADO.remove(nuevo.getUuid());
-			sincronizar(nuevo);
-		});
 
-		// Dormir en cama al menos los 5 s que pide vanilla resetea el contador.
+		// Dormir en cama al menos los 5 s que pide vanilla resetea el contador y quita el efecto.
 		EntitySleepEvents.STOP_SLEEPING.register((entidad, pos) -> {
 			if (entidad instanceof ServerPlayerEntity jugador && jugador.getSleepTimer() >= 100) {
 				resetear(jugador);
@@ -122,16 +127,20 @@ public final class Insomnios {
 
 	private static void tick(MinecraftServer server) {
 		for (ServerPlayerEntity jugador : server.getPlayerManager().getPlayerList()) {
-			if (jugador.isAlive() && !jugador.isSleeping()) {
+			if (!jugador.isAlive()) {
+				continue;
+			}
+			if (!jugador.isSleeping()) {
 				setTicks(jugador, getTicks(jugador) + 1);
 			}
-			sincronizar(jugador);
+			actualizarEfecto(jugador);
 			aplicarEfectos(jugador);
 		}
 	}
 
+	/** Efectos adicionales según el nivel, aparte del propio Insomnio. */
 	private static void aplicarEfectos(ServerPlayerEntity jugador) {
-		if (jugador.isCreative() || jugador.isSpectator() || !jugador.isAlive()) {
+		if (jugador.isCreative() || jugador.isSpectator()) {
 			return;
 		}
 		int nivel = getNivel(jugador);

@@ -35,7 +35,7 @@ public final class InsomnioComando {
 										.executes(ctx -> {
 											ServerPlayerEntity jugador = EntityArgumentType.getPlayer(ctx, "jugador");
 											Insomnios.setTicks(jugador, Math.round(DoubleArgumentType.getDouble(ctx, "dias") * 24000));
-											Insomnios.sincronizar(jugador);
+											Insomnios.actualizarEfecto(jugador);
 											return informar(ctx.getSource(), jugador);
 										}))))
 				.then(CommandManager.literal("get")

@@ -36,7 +36,10 @@ El mod cuenta el tiempo que llevas sin dormir. El contador se guarda en tu jugad
 (1 día de Minecraft = 20 minutos reales.)
 
 - **Dormir** en una cama (al menos 5 s) o **morir** pone el contador en 0.
-- El **ojo del HUD**, a la derecha de la hotbar, se va abriendo y enrojeciendo según tu nivel.
+- El insomnio es un **efecto de estado**, **Insomnio I / II / III**, como Velocidad o Fuerza. Aparece arriba a la derecha y en el inventario, con un icono por nivel (ojo cerrado con "Z" → ojo entrecerrado → ojo bien abierto) y duración ∞ mientras el contador lo mantenga.
+- Los **efectos adicionales** (Lentitud, Fatiga de minería, Oscuridad, Náusea) se aplican aparte, según el nivel del Insomnio.
+- La **leche** quita el icono un instante, pero el contador vuelve a aplicar el efecto enseguida: solo dormir lo cura.
+- `/effect give @s insomnio:insomnio <segundos> <0-2>` da Insomnio temporal (amplificador 0 = I). Mientras dure, cuenta como ese nivel si es mayor que el del contador.
 - Los **phantoms vanilla** se desactivan (`doInsomnia=false`) la primera vez que se carga cada mundo con el mod. En un mundo donde vuelvas a activarlos, el mod no lo cambia de nuevo.
 
 ### 2. Las Pesadillas
@@ -126,7 +129,8 @@ Botella de agua + 2 flores pequeñas (cualquiera) + azúcar.
 | `/insomnio set <jugador> <0-3>` | Pone al jugador al inicio de ese nivel. |
 | `/insomnio dias <jugador> <días>` | Fija los días sin dormir (admite decimales). |
 | `/insomnio get <jugador>` | Muestra días y nivel. |
-| `/insomnio reset <jugador>` | Vuelve a 0. |
+| `/insomnio reset <jugador>` | Vuelve a 0 y quita el efecto. |
+| `/effect give <jugador> insomnio:insomnio <segundos> <0-2>` | Insomnio I-III temporal. |
 | `/summon insomnio:pesadilla` | Invoca una pesadilla. Si no tiene soñador, adopta al jugador más cercano. También hay huevo generador. |
 
 ### Probar rápido en el juego
@@ -168,7 +172,6 @@ Se crea al iniciar el juego. Si falta alguna opción, se rellena con el valor po
 | `luzSegura`, `radioFarol` | 12, 6 | La luz que ahuyenta. |
 | `combustibleMaximoFarol`, `combustiblePorGlowstone` | 6000, 1500 | Combustible del farol (ticks). |
 | `radioAtrapasuenos`, `cooldownTe` | 3, 6000 | Curas. |
-| `hudMostrarOjo`, `hudOjoOffsetX`, `hudOjoOffsetY` | true, 0, 0 | Icono del ojo. |
 | `vinietaNivel1` / `2` / `3` | 0.35 / 0.6 / 0.85 | Intensidad de la viñeta. |
 | `probabilidadSonidoAmbiente` | 0.002 | Aleteos y susurros (por tick, × nivel). |
 
@@ -180,7 +183,8 @@ Se crea al iniciar el juego. Si falta alguna opción, se rellena con el valor po
 |---|---|
 | `assets/insomnio/textures/entity/pesadilla.png` (+ `pesadilla_emisiva.png`, opcional) | Reemplaza la textura generada de la pesadilla. Usa el mapa UV del Subterranodon (256×256). |
 | `assets/insomnio/sounds.json` | Eventos `ambiente.*` y `pesadilla.*`. |
-| `assets/insomnio/textures/gui/ojo_0..3.png`, `vinieta.png` | El HUD. |
+| `assets/insomnio/textures/mob_effect/insomnio.png`, `insomnio_2.png`, `insomnio_3.png` | Iconos del efecto Insomnio I, II y III (18×18). |
+| `assets/insomnio/textures/gui/vinieta.png` | La viñeta del HUD. |
 
 ---
 

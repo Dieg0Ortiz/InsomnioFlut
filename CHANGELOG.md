@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.2.0] - 2026-10-28
+
+### Cambiado
+- **El insomnio ahora es un efecto de estado**: `insomnio:insomnio`, con niveles **Insomnio I / II / III** (amplificador 0–2), como Velocidad o Fuerza.
+  - El contador de días sin dormir lo aplica con duración infinita y lo sube o baja al cambiar de nivel. Dormir lo quita.
+  - Se ve arriba a la derecha y en el inventario, con un icono distinto por nivel (texturas del autor en `textures/mob_effect/`: `insomnio`, `insomnio_2`, `insomnio_3`). Un mixin de cliente en `StatusEffectSpriteManager` elige el icono según el nivel.
+  - También se puede dar con `/effect give <jugador> insomnio:insomnio <segundos> <0-2>`. Cuenta el nivel mayor entre el efecto y el contador.
+  - La leche lo quita solo un instante: el contador lo vuelve a aplicar.
+  - Los efectos adicionales (Lentitud y Fatiga de minería en II; Oscuridad y Náusea en III) siguen aplicándose aparte.
+- El cliente lee el nivel del propio efecto (vanilla ya lo sincroniza). Se quitó el paquete S2C `insomnio:nivel`.
+
+### Eliminado
+- El ojo junto a la hotbar, sus texturas `gui/ojo_0..3` y las opciones `hudMostrarOjo`/`hudOjoOffsetX`/`hudOjoOffsetY`. Lo reemplaza el icono del efecto.
+
 ## [0.1.0] - 2026-10-28
 
 ### Añadido

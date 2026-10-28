@@ -36,7 +36,7 @@ public final class EfectosCarga {
 			client.inGameHud.setOverlayMessage(Text.translatable("mensaje.insomnio.te_llevan").formatted(Formatting.DARK_RED)
 					.append(" ").append(Forcejeo.avisoForcejeo()), false);
 		}
-		int intervalo = EstadoCliente.nivel >= 3 ? 9 : 13;
+		int intervalo = EstadoCliente.nivel() >= 3 ? 9 : 13;
 		if (ticksCargado % intervalo == 0) {
 			client.getSoundManager().play(PositionedSoundInstance.master(InsomnioSonidos.LATIDO, 1f, 1.2f));
 		}
@@ -49,7 +49,7 @@ public final class EfectosCarga {
 			return;
 		}
 		float t = ticksCargado + tickDelta;
-		float fuerza = Math.min(1f, t / 20f) * (EstadoCliente.nivel >= 3 ? 1.6f : 1f);
+		float fuerza = Math.min(1f, t / 20f) * (EstadoCliente.nivel() >= 3 ? 1.6f : 1f);
 		matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(MathHelper.sin(t * 2.3f) * 1.5f * fuerza));
 		matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(MathHelper.sin(t * 3.1f + 1f) * 1.0f * fuerza));
 	}

@@ -106,10 +106,6 @@ public class InsomnioConfig {
 	public int cooldownTe = 6000;
 
 	// --- Cliente ---
-	public boolean hudMostrarOjo = true;
-	/** Desplazamiento del ojo respecto a su posición por defecto (a la derecha de la hotbar). */
-	public int hudOjoOffsetX = 0;
-	public int hudOjoOffsetY = 0;
 	public float vinietaNivel1 = 0.35f;
 	public float vinietaNivel2 = 0.6f;
 	public float vinietaNivel3 = 0.85f;

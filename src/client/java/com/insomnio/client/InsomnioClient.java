@@ -22,16 +22,11 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 public class InsomnioClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		ClientPlayNetworking.registerGlobalReceiver(InsomnioRed.NIVEL, (client, handler, buf, sender) -> {
-			int nivel = buf.readVarInt();
-			client.execute(() -> EstadoCliente.nivel = nivel);
-		});
 		ClientPlayNetworking.registerGlobalReceiver(InsomnioRed.FORCEJEO, (client, handler, buf, sender) -> {
 			float progreso = buf.readFloat();
 			client.execute(() -> Forcejeo.recibirProgreso(progreso));
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-			EstadoCliente.reiniciar();
 			Forcejeo.reiniciar();
 			MarionetaSubterranodon.liberar();
 		});

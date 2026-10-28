@@ -8,15 +8,9 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 
-/** Viñeta oscura según el nivel e icono de ojo junto a la hotbar. */
+/** Viñeta oscura según el nivel de insomnio. */
 public final class InsomnioHud {
 	private static final Identifier VINIETA = Insomnio.id("textures/gui/vinieta.png");
-	private static final Identifier[] OJOS = {
-			Insomnio.id("textures/gui/ojo_0.png"),
-			Insomnio.id("textures/gui/ojo_1.png"),
-			Insomnio.id("textures/gui/ojo_2.png"),
-			Insomnio.id("textures/gui/ojo_3.png"),
-	};
 
 	/** Intensidad de la viñeta suavizada entre frames para que no salte al cambiar de nivel. */
 	private static float vinietaActual;
@@ -33,7 +27,7 @@ public final class InsomnioHud {
 		int alto = ctx.getScaledWindowHeight();
 		InsomnioConfig config = InsomnioConfig.get();
 
-		float objetivo = switch (EstadoCliente.nivel) {
+		float objetivo = switch (EstadoCliente.nivel()) {
 			case 1 -> config.vinietaNivel1;
 			case 2 -> config.vinietaNivel2;
 			case 3 -> config.vinietaNivel3;
@@ -42,20 +36,12 @@ public final class InsomnioHud {
 		vinietaActual = MathHelper.lerp(0.05f, vinietaActual, objetivo);
 		if (vinietaActual > 0.01f) {
 			// Latido lento: la viñeta respira un poco en niveles altos.
-			float pulso = EstadoCliente.nivel >= 2 ? 0.08f * MathHelper.sin((client.player.age + tickDelta) * 0.15f) : 0f;
+			float pulso = EstadoCliente.nivel() >= 2 ? 0.08f * MathHelper.sin((client.player.age + tickDelta) * 0.15f) : 0f;
 			RenderSystem.enableBlend();
 			RenderSystem.defaultBlendFunc();
 			RenderSystem.setShaderColor(1f, 1f, 1f, MathHelper.clamp(vinietaActual + pulso, 0f, 1f));
 			ctx.drawTexture(VINIETA, 0, 0, 0, 0, ancho, alto, ancho, alto);
 			RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-			RenderSystem.disableBlend();
-		}
-
-		if (config.hudMostrarOjo && !client.player.isSpectator()) {
-			int x = ancho / 2 + 96 + config.hudOjoOffsetX;
-			int y = alto - 20 + config.hudOjoOffsetY;
-			RenderSystem.enableBlend();
-			ctx.drawTexture(OJOS[MathHelper.clamp(EstadoCliente.nivel, 0, 3)], x, y, 0, 0, 16, 16, 16, 16);
 			RenderSystem.disableBlend();
 		}
 	}

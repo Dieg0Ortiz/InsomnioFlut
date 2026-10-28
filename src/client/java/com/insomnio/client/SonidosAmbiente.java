@@ -15,11 +15,11 @@ public final class SonidosAmbiente {
 
 	public static void tick(MinecraftClient client) {
 		ClientPlayerEntity jugador = client.player;
-		if (jugador == null || client.world == null || client.isPaused() || EstadoCliente.nivel <= 0) {
+		if (jugador == null || client.world == null || client.isPaused() || EstadoCliente.nivel() <= 0) {
 			return;
 		}
 		Random random = jugador.getRandom();
-		if (random.nextDouble() >= InsomnioConfig.get().probabilidadSonidoAmbiente * EstadoCliente.nivel) {
+		if (random.nextDouble() >= InsomnioConfig.get().probabilidadSonidoAmbiente * EstadoCliente.nivel()) {
 			return;
 		}
 		SoundEvent sonido = random.nextBoolean() ? InsomnioSonidos.ALETEO : InsomnioSonidos.SUSURRO;

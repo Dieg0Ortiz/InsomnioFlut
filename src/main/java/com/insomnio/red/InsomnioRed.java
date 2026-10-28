@@ -10,8 +10,6 @@ import net.minecraft.util.Identifier;
 
 /** Identificadores y envío de los paquetes del mod. */
 public final class InsomnioRed {
-	/** S2C: nivel de insomnio actual (varint). */
-	public static final Identifier NIVEL = Insomnio.id("nivel");
 	/** S2C: progreso del forcejeo (float 0-1; negativo = ocultar la barra). */
 	public static final Identifier FORCEJEO = Insomnio.id("forcejeo");
 	/** C2S: un pulso de la tecla de forcejeo (sin datos; el servidor valida todo). */
@@ -27,12 +25,6 @@ public final class InsomnioRed {
 						pesadilla.recibirPulso(jugador);
 					}
 				}));
-	}
-
-	public static void enviarNivel(ServerPlayerEntity jugador, int nivel) {
-		PacketByteBuf buf = PacketByteBufs.create();
-		buf.writeVarInt(nivel);
-		ServerPlayNetworking.send(jugador, NIVEL, buf);
 	}
 
 	public static void enviarForcejeo(ServerPlayerEntity jugador, float progreso) {
