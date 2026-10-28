@@ -5,6 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Añadido
+- **Mecánica de agarre.**
+  - Desde el nivel 2, la pesadilla se lanza en picada tras una espera aleatoria (más corta en nivel 3).
+  - Si te alcanza, te monta en sus garras y no puedes bajarte con Shift (mixin en `PlayerEntity#shouldDismount`).
+  - Sube rápido mientras se aleja. Al subir 40 bloques o tras 12 s te suelta y mueres por la caída.
+  - Te mata directamente con el daño propio `insomnio:pesadilla` si no hay caída posible: techo, el Nether o agua debajo.
+  - La muerte por la caída (o por el vacío) se convierte en el mensaje "<jugador> fue llevado por sus pesadillas".
+  - Mientras te carga: Oscuridad, temblor de cámara, latidos y el aviso "¡Una pesadilla te lleva!".
+  - Si la pesadilla muere o se desvanece mientras te carga, te suelta con Caída Lenta.
 - **Entidad Pesadilla** (`insomnio:pesadilla`): mob volador hostil propio.
   - Usa el modelo y las animaciones del Subterranodon de Alex's Caves mediante una "marioneta" de cliente y un accessor mixin. No modifica al Subterranodon.
   - Textura espectral propia, generada en tiempo de ejecución a partir del mapa UV de AC, más una capa emisiva. Es translúcida con parpadeo y reemplazable por resource pack (`insomnio:textures/entity/pesadilla.png`).

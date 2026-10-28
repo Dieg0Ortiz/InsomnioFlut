@@ -3,7 +3,11 @@ package com.insomnio.entidad;
 import com.insomnio.config.InsomnioConfig;
 import com.insomnio.registro.InsomnioSonidos;
 import com.insomnio.sueno.Insomnios;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -18,6 +22,7 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -43,6 +48,12 @@ public class PesadillaEntity extends HostileEntity {
 	private float anguloCirculo;
 	private int sentidoCirculo = 1;
 	private double alturaCirculo = 12;
+	private int esperaPicada = 100;
+	private int ticksEstado;
+	private boolean permitirMontura;
+	private double alturaInicioCarga;
+	private double alturaControl;
+	private Vec3d direccionHuida = Vec3d.ZERO;
 
 	// Animación (solo cliente). Mismos rangos que los campos del Subterranodon: progresos de 0 a 5, ángulos en grados.
 	public float aleteo, aleteoPrevio;
@@ -184,7 +195,165 @@ public class PesadillaEntity extends HostileEntity {
 			desvanecer();
 			return;
 		}
-		acechar(jugador, nivel);
+		switch (getEstado()) {
+			case ACECHAR -> {
+				acechar(jugador, nivel);
+				// Nivel 1 solo acecha; desde el 2 se lanza en picada cuando se le acaba la espera.
+				if (nivel >= 2 && --esperaPicada <= 0) {
+					if (puedeAgarrar(jugador)) {
+						iniciarPicada();
+					} else {
+						esperaPicada = 20;
+					}
+				}
+			}
+			case PICADA -> tickPicada(jugador, nivel);
+			case CARGAR -> tickCarga(nivel);
+			case ATURDIDA -> setEstado(Estado.ACECHAR);
+		}
+	}
+
+	// --- Picada ---
+
+	protected boolean puedeAgarrar(ServerPlayerEntity jugador) {
+		return !jugador.isCreative() && !jugador.isSpectator() && !jugador.hasVehicle() && !jugador.isFallFlying()
+				&& !jugador.isSleeping() && !hasPassengers();
+	}
+
+	protected void iniciarPicada() {
+		setEstado(Estado.PICADA);
+		ticksEstado = 0;
+		playSound(InsomnioSonidos.PESADILLA_CHILLIDO, 2f, 0.9f + random.nextFloat() * 0.2f);
+	}
+
+	protected void tickPicada(ServerPlayerEntity jugador, int nivel) {
+		InsomnioConfig config = InsomnioConfig.get();
+		if (++ticksEstado > config.duracionMaximaPicada || !puedeAgarrar(jugador)) {
+			volverAAcechar(nivel);
+			return;
+		}
+		Vec3d objetivo = jugador.getPos().add(0, jugador.getHeight() * 0.6, 0);
+		volarHacia(objetivo, velocidad(nivel) * config.multiplicadorVelocidadPicada, 0.25);
+		if (getBoundingBox().expand(0.5).intersects(jugador.getBoundingBox())) {
+			agarrar(jugador);
+		}
+	}
+
+	protected void volverAAcechar(int nivel) {
+		InsomnioConfig config = InsomnioConfig.get();
+		setEstado(Estado.ACECHAR);
+		ticksEstado = 0;
+		int min = nivel >= 3 ? config.cooldownPicadaNivel3Min : config.cooldownPicadaNivel2Min;
+		int max = nivel >= 3 ? config.cooldownPicadaNivel3Max : config.cooldownPicadaNivel2Max;
+		esperaPicada = min + random.nextInt(Math.max(1, max - min + 1));
+	}
+
+	// --- Agarre y carga ---
+
+	protected void agarrar(ServerPlayerEntity jugador) {
+		permitirMontura = true;
+		boolean montado = jugador.startRiding(this, true);
+		permitirMontura = false;
+		if (!montado) {
+			volverAAcechar(Insomnios.getNivel(jugador));
+			return;
+		}
+		setEstado(Estado.CARGAR);
+		ticksEstado = 0;
+		alturaInicioCarga = getY();
+		alturaControl = getY();
+		double angulo = random.nextDouble() * MathHelper.TAU;
+		direccionHuida = new Vec3d(Math.cos(angulo), 0, Math.sin(angulo));
+		playSound(InsomnioSonidos.PESADILLA_CHILLIDO, 2.5f, 0.7f);
+	}
+
+	@Nullable
+	public ServerPlayerEntity getCargado() {
+		return getFirstPassenger() instanceof ServerPlayerEntity jugador ? jugador : null;
+	}
+
+	protected void tickCarga(int nivel) {
+		ServerPlayerEntity cargado = getCargado();
+		if (cargado == null) {
+			volverAAcechar(nivel);
+			return;
+		}
+		InsomnioConfig config = InsomnioConfig.get();
+		ticksEstado++;
+		double subida = nivel >= 3 ? config.velocidadSubidaNivel3 : config.velocidadSubidaNivel2;
+		setVelocity(direccionHuida.multiply(config.velocidadAlejarse).add(0, subida, 0));
+		orientarSegunVelocidad();
+
+		if (ticksEstado % 40 == 0) {
+			cargado.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 60, 0, false, false, false));
+		}
+
+		// Si algo le impide subir (techo, Nether), no hay caída posible: lo mata directamente.
+		boolean atascada = false;
+		if (ticksEstado % 20 == 0) {
+			atascada = getY() - alturaControl < 0.5;
+			alturaControl = getY();
+		}
+		boolean alturaAlcanzada = getY() - alturaInicioCarga >= config.alturaSoltar;
+		if (atascada || alturaAlcanzada || ticksEstado >= config.tiempoMaximoCarga) {
+			rematar(cargado, atascada);
+			volverAAcechar(nivel);
+		}
+	}
+
+	/** Suelta al jugador para que muera de la caída, o lo mata directo si la caída no lo mataría. */
+	protected void rematar(ServerPlayerEntity cargado, boolean atascada) {
+		boolean sinCaida = atascada || getWorld().getDimension().hasCeiling() || caeEnAgua(cargado);
+		if (sinCaida) {
+			cargado.damage(MuertePorPesadilla.fuente(getWorld(), this), Float.MAX_VALUE);
+			removeAllPassengers();
+			return;
+		}
+		removeAllPassengers();
+		MuertePorPesadilla.marcarSoltado(cargado, this);
+		cargado.setVelocity(getVelocity().multiply(0.5, 0, 0.5).add(0, -0.5, 0));
+		cargado.velocityModified = true;
+		playSound(InsomnioSonidos.PESADILLA_CHILLIDO, 2.5f, 0.6f);
+	}
+
+	private boolean caeEnAgua(ServerPlayerEntity cargado) {
+		Vec3d desde = cargado.getPos();
+		HitResult golpe = getWorld().raycast(new RaycastContext(desde, desde.add(0, -(desde.y - getWorld().getBottomY()), 0),
+				RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.ANY, cargado));
+		return golpe instanceof BlockHitResult bloque && golpe.getType() != HitResult.Type.MISS
+				&& !getWorld().getFluidState(bloque.getBlockPos()).isEmpty();
+	}
+
+	/** Suelta al jugador sin intención de matarlo (huida, muerte, desvanecerse): con Caída Lenta para que no muera. */
+	public void soltarConCaidaLenta(int ticks) {
+		ServerPlayerEntity cargado = getCargado();
+		if (cargado != null) {
+			removeAllPassengers();
+			cargado.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, ticks, 0));
+		}
+	}
+
+	@Override
+	protected boolean canAddPassenger(Entity pasajero) {
+		return permitirMontura && pasajero instanceof PlayerEntity && getPassengerList().isEmpty();
+	}
+
+	@Override
+	protected void updatePassengerPosition(Entity pasajero, PositionUpdater actualizador) {
+		// Cuelga de las garras, bajo el cuerpo.
+		actualizador.accept(pasajero, getX(), getY() - pasajero.getHeight() + 0.25, getZ());
+	}
+
+	@Override
+	public Vec3d updatePassengerForDismount(LivingEntity pasajero) {
+		// Al soltarlo cae desde donde está, sin teletransportarlo encima de la pesadilla.
+		return pasajero.getPos();
+	}
+
+	@Override
+	public void onDeath(DamageSource fuente) {
+		soltarConCaidaLenta(100);
+		super.onDeath(fuente);
 	}
 
 	/** Vuela en círculos alrededor del soñador, a distancia y por encima de él. */
@@ -218,6 +387,7 @@ public class PesadillaEntity extends HostileEntity {
 
 	/** Se deshace en humo con un sonido; no suelta botín. */
 	public void desvanecer() {
+		soltarConCaidaLenta(100);
 		if (getWorld() instanceof ServerWorld mundo) {
 			mundo.spawnParticles(ParticleTypes.LARGE_SMOKE, getX(), getBodyY(0.5), getZ(), 30, 0.6, 0.4, 0.6, 0.02);
 			mundo.spawnParticles(ParticleTypes.SQUID_INK, getX(), getBodyY(0.5), getZ(), 12, 0.5, 0.3, 0.5, 0.05);

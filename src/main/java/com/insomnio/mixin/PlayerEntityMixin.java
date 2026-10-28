@@ -1,5 +1,6 @@
 package com.insomnio.mixin;
 
+import com.insomnio.entidad.PesadillaEntity;
 import com.insomnio.sueno.InsomnioJugador;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
@@ -8,6 +9,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin implements InsomnioJugador {
@@ -25,6 +27,14 @@ public abstract class PlayerEntityMixin implements InsomnioJugador {
 	@Override
 	public void insomnio$setTicksSinDormir(long ticks) {
 		insomnio$ticksSinDormir = Math.max(0, ticks);
+	}
+
+	/** Mientras una pesadilla te carga, Shift no te baja (como en Phantasmic Flight). */
+	@Inject(method = "shouldDismount", at = @At("HEAD"), cancellable = true)
+	private void insomnio$noBajarseDeLaPesadilla(CallbackInfoReturnable<Boolean> cir) {
+		if (((PlayerEntity) (Object) this).getVehicle() instanceof PesadillaEntity) {
+			cir.setReturnValue(false);
+		}
 	}
 
 	@Inject(method = "writeCustomDataToNbt", at = @At("TAIL"))

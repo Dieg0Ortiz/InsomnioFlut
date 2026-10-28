@@ -29,5 +29,6 @@ public class InsomnioClient implements ClientModInitializer {
 
 		HudRenderCallback.EVENT.register(InsomnioHud::render);
 		ClientTickEvents.END_CLIENT_TICK.register(SonidosAmbiente::tick);
+		ClientTickEvents.END_CLIENT_TICK.register(EfectosCarga::tick);
 	}
 }

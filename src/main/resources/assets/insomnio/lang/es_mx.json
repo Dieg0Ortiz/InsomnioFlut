@@ -15,5 +15,9 @@
 	"subtitulo.insomnio.pesadilla.muerte": "Pesadilla muere",
 	"subtitulo.insomnio.pesadilla.chillido": "Pesadilla se lanza en picada",
 	"subtitulo.insomnio.pesadilla.aparecer": "Algo te observa",
-	"subtitulo.insomnio.pesadilla.desvanecer": "Pesadilla se desvanece"
+	"subtitulo.insomnio.pesadilla.desvanecer": "Pesadilla se desvanece",
+	"death.attack.insomnio.pesadilla": "%1$s fue llevado por sus pesadillas",
+	"death.attack.insomnio.pesadilla.player": "%1$s fue llevado por sus pesadillas",
+	"death.attack.insomnio.pesadilla.item": "%1$s fue llevado por sus pesadillas",
+	"mensaje.insomnio.te_llevan": "¡Una pesadilla te lleva!"
 }

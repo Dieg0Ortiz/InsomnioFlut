@@ -61,6 +61,22 @@ public class InsomnioConfig {
 	/** Probabilidad (0-1) de soltar una Pluma Onírica al morir a manos de un jugador. */
 	public double probabilidadPluma = 0.12;
 
+	// --- Picada y agarre ---
+	public int cooldownPicadaNivel2Min = 160;
+	public int cooldownPicadaNivel2Max = 320;
+	public int cooldownPicadaNivel3Min = 80;
+	public int cooldownPicadaNivel3Max = 160;
+	/** Ticks máximos de una picada antes de abortarla y volver a acechar. */
+	public int duracionMaximaPicada = 80;
+	public double multiplicadorVelocidadPicada = 2.2;
+	/** Bloques que sube con el jugador antes de soltarlo. */
+	public double alturaSoltar = 40;
+	/** Ticks máximos cargando al jugador antes de soltarlo aunque no haya llegado a la altura. */
+	public int tiempoMaximoCarga = 240;
+	public double velocidadSubidaNivel2 = 0.3;
+	public double velocidadSubidaNivel3 = 0.4;
+	public double velocidadAlejarse = 0.2;
+
 	// --- Cliente ---
 	public boolean hudMostrarOjo = true;
 	/** Desplazamiento del ojo respecto a su posición por defecto (a la derecha de la hotbar). */
