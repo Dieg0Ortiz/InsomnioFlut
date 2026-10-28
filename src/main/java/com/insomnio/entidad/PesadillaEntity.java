@@ -1,6 +1,7 @@
 package com.insomnio.entidad;
 
 import com.insomnio.config.InsomnioConfig;
+import com.insomnio.red.InsomnioRed;
 import com.insomnio.registro.InsomnioSonidos;
 import com.insomnio.sueno.Insomnios;
 import net.minecraft.entity.Entity;
@@ -54,6 +55,8 @@ public class PesadillaEntity extends HostileEntity {
 	private double alturaInicioCarga;
 	private double alturaControl;
 	private Vec3d direccionHuida = Vec3d.ZERO;
+	private double progresoForcejeo;
+	private int ultimoPulso = -100;
 
 	// Animación (solo cliente). Mismos rangos que los campos del Subterranodon: progresos de 0 a 5, ángulos en grados.
 	public float aleteo, aleteoPrevio;
@@ -209,8 +212,65 @@ public class PesadillaEntity extends HostileEntity {
 			}
 			case PICADA -> tickPicada(jugador, nivel);
 			case CARGAR -> tickCarga(nivel);
-			case ATURDIDA -> setEstado(Estado.ACECHAR);
+			case ATURDIDA -> tickAturdida(nivel);
 		}
+	}
+
+	// --- Forcejeo ---
+
+	/** Pulso de la tecla de forcejeo enviado por el jugador cargado. El servidor limita la frecuencia. */
+	public void recibirPulso(ServerPlayerEntity jugador) {
+		if (getEstado() != Estado.CARGAR || getCargado() != jugador) {
+			return;
+		}
+		if (age - ultimoPulso < InsomnioConfig.get().ticksMinimosEntrePulsos) {
+			return;
+		}
+		ultimoPulso = age;
+		sumarForcejeo(jugador, InsomnioConfig.get().progresoPorPulso);
+	}
+
+	protected void sumarForcejeo(ServerPlayerEntity jugador, double cantidad) {
+		progresoForcejeo = Math.min(1.0, progresoForcejeo + cantidad);
+		if (progresoForcejeo >= 1.0) {
+			liberarPorForcejeo(jugador);
+		}
+	}
+
+	protected void liberarPorForcejeo(ServerPlayerEntity jugador) {
+		InsomnioConfig config = InsomnioConfig.get();
+		soltarConCaidaLenta(config.duracionCaidaLentaTrasForcejeo);
+		InsomnioRed.enviarForcejeo(jugador, -1f);
+		setEstado(Estado.ATURDIDA);
+		ticksEstado = 0;
+		setVelocity(getVelocity().multiply(0.2).add(0, 0.2, 0));
+		playSound(InsomnioSonidos.PESADILLA_HERIDA, 2f, 0.5f);
+		if (getWorld() instanceof ServerWorld mundo) {
+			mundo.spawnParticles(ParticleTypes.CRIT, getX(), getBodyY(0.5), getZ(), 20, 0.6, 0.4, 0.6, 0.3);
+		}
+	}
+
+	/** Aturdida tras el forcejeo: flota sin rumbo un rato y luego vuelve a acechar con una espera más larga. */
+	protected void tickAturdida(int nivel) {
+		setVelocity(getVelocity().multiply(0.8).add(0, -0.01, 0));
+		if (age % 5 == 0 && getWorld() instanceof ServerWorld mundo) {
+			mundo.spawnParticles(ParticleTypes.SMOKE, getX(), getBodyY(1.0), getZ(), 3, 0.4, 0.1, 0.4, 0.01);
+		}
+		if (++ticksEstado >= InsomnioConfig.get().ticksAturdida) {
+			volverAAcechar(nivel);
+			esperaPicada *= 2;
+		}
+	}
+
+	@Override
+	public boolean damage(DamageSource fuente, float cantidad) {
+		boolean danada = super.damage(fuente, cantidad);
+		// Golpear a la pesadilla que te carga ayuda a soltarte.
+		if (danada && !getWorld().isClient && getEstado() == Estado.CARGAR
+				&& fuente.getAttacker() instanceof ServerPlayerEntity atacante && atacante == getCargado()) {
+			sumarForcejeo(atacante, InsomnioConfig.get().progresoPorGolpe);
+		}
+		return danada;
 	}
 
 	// --- Picada ---
@@ -260,6 +320,7 @@ public class PesadillaEntity extends HostileEntity {
 		}
 		setEstado(Estado.CARGAR);
 		ticksEstado = 0;
+		progresoForcejeo = 0;
 		alturaInicioCarga = getY();
 		alturaControl = getY();
 		double angulo = random.nextDouble() * MathHelper.TAU;
@@ -280,6 +341,8 @@ public class PesadillaEntity extends HostileEntity {
 		}
 		InsomnioConfig config = InsomnioConfig.get();
 		ticksEstado++;
+		progresoForcejeo = Math.max(0.0, progresoForcejeo - (nivel >= 3 ? config.vaciadoNivel3 : config.vaciadoNivel2));
+		InsomnioRed.enviarForcejeo(cargado, (float) progresoForcejeo);
 		double subida = nivel >= 3 ? config.velocidadSubidaNivel3 : config.velocidadSubidaNivel2;
 		setVelocity(direccionHuida.multiply(config.velocidadAlejarse).add(0, subida, 0));
 		orientarSegunVelocidad();
@@ -296,6 +359,7 @@ public class PesadillaEntity extends HostileEntity {
 		}
 		boolean alturaAlcanzada = getY() - alturaInicioCarga >= config.alturaSoltar;
 		if (atascada || alturaAlcanzada || ticksEstado >= config.tiempoMaximoCarga) {
+			InsomnioRed.enviarForcejeo(cargado, -1f);
 			rematar(cargado, atascada);
 			volverAAcechar(nivel);
 		}
@@ -328,8 +392,9 @@ public class PesadillaEntity extends HostileEntity {
 	public void soltarConCaidaLenta(int ticks) {
 		ServerPlayerEntity cargado = getCargado();
 		if (cargado != null) {
+			InsomnioRed.enviarForcejeo(cargado, -1f);
 			removeAllPassengers();
-			cargado.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, ticks, 0));
+			MuertePorPesadilla.protegerCaida(cargado, ticks);
 		}
 	}
 

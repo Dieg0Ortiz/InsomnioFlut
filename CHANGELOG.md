@@ -5,6 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Añadido
+- **Forcejeo (QTE) durante el agarre.**
+  - Una barra en el HUD que se llena pulsando la tecla configurada (`teclaForcejeo`, ESPACIO por defecto) y se vacía sola: rápido en nivel 3, lento en nivel 2.
+  - Golpear a la pesadilla que te carga suma progreso extra.
+  - El cliente solo envía pulsos (C2S `insomnio:pulso`). El servidor limita la frecuencia, calcula la barra y la envía (S2C `insomnio:forcejeo`).
+  - Al llenarla, la pesadilla te suelta y queda aturdida 3 s (luego espera el doble para volver a atacar).
+  - Tras soltarte recibes Caída Lenta 5 s, que se renueva mientras sigas en el aire para que la caída no te mate. Lo mismo pasa si la pesadilla muere o se desvanece mientras te carga.
 - **Mecánica de agarre.**
   - Desde el nivel 2, la pesadilla se lanza en picada tras una espera aleatoria (más corta en nivel 3).
   - Si te alcanza, te monta en sus garras y no puedes bajarte con Shift (mixin en `PlayerEntity#shouldDismount`).

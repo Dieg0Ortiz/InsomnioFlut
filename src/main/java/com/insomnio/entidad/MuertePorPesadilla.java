@@ -7,6 +7,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.damage.DamageTypes;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.DamageTypeTags;
@@ -32,6 +34,8 @@ public final class MuertePorPesadilla {
 	}
 
 	private static final Map<UUID, Marca> SOLTADOS = new HashMap<>();
+	/** Jugadores liberados (forcejeo, muerte de la pesadilla): su Caída Lenta se renueva hasta que aterricen. */
+	private static final Map<UUID, Long> PROTEGIDOS = new HashMap<>();
 
 	private MuertePorPesadilla() {
 	}
@@ -42,6 +46,13 @@ public final class MuertePorPesadilla {
 
 	public static void marcarSoltado(ServerPlayerEntity jugador, PesadillaEntity pesadilla) {
 		SOLTADOS.put(jugador.getUuid(), new Marca(pesadilla.getUuid(), jugador.getServer().getTicks() + TICKS_MARCA));
+	}
+
+	/** Caída Lenta durante {@code ticks} y, si sigue en el aire al terminar, renovada hasta tocar suelo o agua. */
+	public static void protegerCaida(ServerPlayerEntity jugador, int ticks) {
+		jugador.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, ticks, 0));
+		SOLTADOS.remove(jugador.getUuid());
+		PROTEGIDOS.put(jugador.getUuid(), jugador.getServer().getTicks() + (long) TICKS_MARCA);
 	}
 
 	public static void registrar() {
@@ -69,6 +80,18 @@ public final class MuertePorPesadilla {
 			// La marca se pierde al aterrizar sin morir, al caer al agua o al expirar.
 			return jugador == null || !jugador.isAlive() || ahora > entrada.getValue().expira()
 					|| ((jugador.isOnGround() || jugador.isTouchingWater()) && jugador.fallDistance == 0f);
+		});
+		PROTEGIDOS.entrySet().removeIf(entrada -> {
+			ServerPlayerEntity jugador = server.getPlayerManager().getPlayer(entrada.getKey());
+			if (jugador == null || !jugador.isAlive() || ahora > entrada.getValue()
+					|| jugador.isOnGround() || jugador.isTouchingWater() || jugador.hasVehicle()) {
+				return true;
+			}
+			StatusEffectInstance efecto = jugador.getStatusEffect(StatusEffects.SLOW_FALLING);
+			if (efecto == null || efecto.getDuration() < 10) {
+				jugador.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 40, 0));
+			}
+			return false;
 		});
 	}
 }

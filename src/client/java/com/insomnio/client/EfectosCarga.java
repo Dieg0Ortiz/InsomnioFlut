@@ -33,7 +33,8 @@ public final class EfectosCarga {
 		}
 		if (ticksCargado == 0) {
 			// Reemplaza el "Pulsa Shift para bajar" de vanilla: aquí no sirve.
-			client.inGameHud.setOverlayMessage(Text.translatable("mensaje.insomnio.te_llevan").formatted(Formatting.DARK_RED), false);
+			client.inGameHud.setOverlayMessage(Text.translatable("mensaje.insomnio.te_llevan").formatted(Formatting.DARK_RED)
+					.append(" ").append(Forcejeo.avisoForcejeo()), false);
 		}
 		int intervalo = EstadoCliente.nivel >= 3 ? 9 : 13;
 		if (ticksCargado % intervalo == 0) {

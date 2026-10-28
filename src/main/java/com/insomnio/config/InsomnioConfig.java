@@ -77,6 +77,21 @@ public class InsomnioConfig {
 	public double velocidadSubidaNivel3 = 0.4;
 	public double velocidadAlejarse = 0.2;
 
+	// --- Forcejeo (QTE) ---
+	/** Progreso que suma cada pulso de la tecla (la barra va de 0 a 1). */
+	public double progresoPorPulso = 0.07;
+	/** Lo que se vacía la barra por tick según el nivel. */
+	public double vaciadoNivel2 = 0.006;
+	public double vaciadoNivel3 = 0.016;
+	/** Golpear a la pesadilla que te carga suma esto a la barra. */
+	public double progresoPorGolpe = 0.15;
+	/** Ticks mínimos entre pulsos aceptados por el servidor (anti-macro). */
+	public int ticksMinimosEntrePulsos = 2;
+	public int ticksAturdida = 60;
+	public int duracionCaidaLentaTrasForcejeo = 100;
+	/** Tecla del forcejeo (clave de traducción de InputUtil, p. ej. key.keyboard.space o key.mouse.right). */
+	public String teclaForcejeo = "key.keyboard.space";
+
 	// --- Cliente ---
 	public boolean hudMostrarOjo = true;
 	/** Desplazamiento del ojo respecto a su posición por defecto (a la derecha de la hotbar). */

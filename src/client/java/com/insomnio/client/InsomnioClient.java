@@ -19,8 +19,13 @@ public class InsomnioClient implements ClientModInitializer {
 			int nivel = buf.readVarInt();
 			client.execute(() -> EstadoCliente.nivel = nivel);
 		});
+		ClientPlayNetworking.registerGlobalReceiver(InsomnioRed.FORCEJEO, (client, handler, buf, sender) -> {
+			float progreso = buf.readFloat();
+			client.execute(() -> Forcejeo.recibirProgreso(progreso));
+		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			EstadoCliente.reiniciar();
+			Forcejeo.reiniciar();
 			MarionetaSubterranodon.liberar();
 		});
 
@@ -28,7 +33,9 @@ public class InsomnioClient implements ClientModInitializer {
 		TexturaPesadilla.registrar();
 
 		HudRenderCallback.EVENT.register(InsomnioHud::render);
+		HudRenderCallback.EVENT.register(Forcejeo::render);
 		ClientTickEvents.END_CLIENT_TICK.register(SonidosAmbiente::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(EfectosCarga::tick);
+		ClientTickEvents.END_CLIENT_TICK.register(Forcejeo::tick);
 	}
 }

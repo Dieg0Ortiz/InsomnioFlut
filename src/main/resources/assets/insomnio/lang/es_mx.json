@@ -19,5 +19,6 @@
 	"death.attack.insomnio.pesadilla": "%1$s fue llevado por sus pesadillas",
 	"death.attack.insomnio.pesadilla.player": "%1$s fue llevado por sus pesadillas",
 	"death.attack.insomnio.pesadilla.item": "%1$s fue llevado por sus pesadillas",
-	"mensaje.insomnio.te_llevan": "¡Una pesadilla te lleva!"
+	"mensaje.insomnio.te_llevan": "¡Una pesadilla te lleva!",
+	"mensaje.insomnio.forcejea": "¡Forcejea! Pulsa %s"
 }
