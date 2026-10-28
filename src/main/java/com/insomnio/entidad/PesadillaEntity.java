@@ -1,6 +1,7 @@
 package com.insomnio.entidad;
 
 import com.insomnio.config.InsomnioConfig;
+import com.insomnio.luz.LuzSegura;
 import com.insomnio.red.InsomnioRed;
 import com.insomnio.registro.InsomnioSonidos;
 import com.insomnio.sueno.Insomnios;
@@ -277,7 +278,7 @@ public class PesadillaEntity extends HostileEntity {
 
 	protected boolean puedeAgarrar(ServerPlayerEntity jugador) {
 		return !jugador.isCreative() && !jugador.isSpectator() && !jugador.hasVehicle() && !jugador.isFallFlying()
-				&& !jugador.isSleeping() && !hasPassengers();
+				&& !jugador.isSleeping() && !hasPassengers() && !LuzSegura.protegido(jugador);
 	}
 
 	protected void iniciarPicada() {
@@ -431,6 +432,21 @@ public class PesadillaEntity extends HostileEntity {
 				Math.cos(anguloCirculo) * radio,
 				altura + Math.sin(age * 0.05) * 1.5,
 				Math.sin(anguloCirculo) * radio);
+
+		if (LuzSegura.esSegura(getWorld(), getPos())) {
+			// Dentro de la luz: huye hacia afuera y hacia arriba, lejos del jugador.
+			Vec3d afuera = getPos().subtract(jugador.getPos()).multiply(1, 0, 1);
+			afuera = afuera.lengthSquared() < 1.0E-4 ? new Vec3d(1, 0, 0) : afuera.normalize();
+			volarHacia(getPos().add(afuera.multiply(8)).add(0, 3, 0), velocidad * 1.5, 0.3);
+			return;
+		}
+		if (LuzSegura.esSegura(getWorld(), destino)) {
+			// El círculo pasa por una zona iluminada: lo abre hasta que el punto quede a oscuras.
+			for (int i = 0; i < 4 && LuzSegura.esSegura(getWorld(), destino); i++) {
+				Vec3d desdeJugador = destino.subtract(jugador.getPos());
+				destino = jugador.getPos().add(desdeJugador.multiply(1.5, 1, 1.5));
+			}
+		}
 		volarHacia(destino, velocidad, 0.08);
 	}
 

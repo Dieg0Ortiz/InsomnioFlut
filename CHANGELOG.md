@@ -5,6 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Añadido
+- **Luz que ahuyenta.**
+  - Las pesadillas huyen de las zonas con luz ≥ 12, abren su círculo para no entrar en ellas y no aparecen dentro.
+  - No pueden agarrarte si estás parado en luz ≥ 12.
+- **Farol de Vigilia** (`insomnio:farol_vigilia`).
+  - Sostenido en cualquier mano y con combustible, crea una zona segura de 6 bloques alrededor del jugador.
+  - Gasta combustible mientras lo sostienes: 5 min llenos. Clic derecho recarga 75 s por cada polvo de glowstone del inventario.
+  - Barra de combustible, modelo encendido/apagado y partículas.
+  - Receta: linterna + 2 polvos de glowstone + 2 fragmentos de amatista.
 - **Forcejeo (QTE) durante el agarre.**
   - Una barra en el HUD que se llena pulsando la tecla configurada (`teclaForcejeo`, ESPACIO por defecto) y se vacía sola: rápido en nivel 3, lento en nivel 2.
   - Golpear a la pesadilla que te carga suma progreso extra.

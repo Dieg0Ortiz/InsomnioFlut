@@ -1,6 +1,7 @@
 package com.insomnio.entidad;
 
 import com.insomnio.config.InsomnioConfig;
+import com.insomnio.luz.LuzSegura;
 import com.insomnio.registro.InsomnioEntidades;
 import com.insomnio.sueno.Insomnios;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -99,7 +100,7 @@ public final class GeneradorPesadillas {
 			if (!mundo.isAir(pos) || !mundo.isAir(pos.up()) || !mundo.getWorldBorder().contains(pos)) {
 				continue;
 			}
-			if (mundo.isDay() && mundo.isSkyVisible(pos)) {
+			if ((mundo.isDay() && mundo.isSkyVisible(pos)) || LuzSegura.esSegura(mundo, candidato)) {
 				continue;
 			}
 			return new Vec3d(MathHelper.floor(candidato.x) + 0.5, pos.getY(), MathHelper.floor(candidato.z) + 0.5);

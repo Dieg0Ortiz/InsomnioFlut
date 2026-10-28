@@ -20,5 +20,9 @@
 	"death.attack.insomnio.pesadilla.player": "%1$s was carried away by their nightmares",
 	"death.attack.insomnio.pesadilla.item": "%1$s was carried away by their nightmares",
 	"mensaje.insomnio.te_llevan": "A nightmare is carrying you away!",
-	"mensaje.insomnio.forcejea": "Struggle! Mash %s"
+	"mensaje.insomnio.forcejea": "Struggle! Mash %s",
+	"item.insomnio.farol_vigilia": "Vigil Lantern",
+	"tooltip.insomnio.farol_combustible": "Fuel: %s:%s",
+	"tooltip.insomnio.farol_uso": "Hold it to keep nightmares away. Right-click: refuel with glowstone dust.",
+	"mensaje.insomnio.farol_sin_glowstone": "You need glowstone dust to refuel the lantern"
 }

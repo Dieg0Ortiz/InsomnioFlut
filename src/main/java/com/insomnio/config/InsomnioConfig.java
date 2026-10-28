@@ -92,6 +92,15 @@ public class InsomnioConfig {
 	/** Tecla del forcejeo (clave de traducción de InputUtil, p. ej. key.keyboard.space o key.mouse.right). */
 	public String teclaForcejeo = "key.keyboard.space";
 
+	// --- Luz ---
+	/** Nivel de luz desde el que las pesadillas no entran ni pueden agarrarte. */
+	public int luzSegura = 12;
+	/** Radio (bloques) de la zona segura del Farol de Vigilia encendido. */
+	public double radioFarol = 6;
+	/** Combustible máximo del farol, en ticks sosteniéndolo (6000 = 5 min). */
+	public int combustibleMaximoFarol = 6000;
+	public int combustiblePorGlowstone = 1500;
+
 	// --- Cliente ---
 	public boolean hudMostrarOjo = true;
 	/** Desplazamiento del ojo respecto a su posición por defecto (a la derecha de la hotbar). */

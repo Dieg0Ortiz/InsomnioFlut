@@ -20,5 +20,9 @@
 	"death.attack.insomnio.pesadilla.player": "%1$s fue llevado por sus pesadillas",
 	"death.attack.insomnio.pesadilla.item": "%1$s fue llevado por sus pesadillas",
 	"mensaje.insomnio.te_llevan": "¡Una pesadilla te lleva!",
-	"mensaje.insomnio.forcejea": "¡Forcejea! Pulsa %s"
+	"mensaje.insomnio.forcejea": "¡Forcejea! Pulsa %s",
+	"item.insomnio.farol_vigilia": "Farol de Vigilia",
+	"tooltip.insomnio.farol_combustible": "Combustible: %s:%s",
+	"tooltip.insomnio.farol_uso": "Sostenlo para ahuyentar a las pesadillas. Clic derecho: recargar con polvo de glowstone.",
+	"mensaje.insomnio.farol_sin_glowstone": "Necesitas polvo de glowstone para recargar el farol"
 }

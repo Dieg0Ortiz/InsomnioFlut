@@ -1,6 +1,10 @@
 package com.insomnio.client;
 
+import com.insomnio.Insomnio;
 import com.insomnio.client.render.MarionetaSubterranodon;
+import com.insomnio.item.FarolVigiliaItem;
+import com.insomnio.registro.InsomnioItems;
+import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import com.insomnio.client.render.PesadillaRenderer;
 import com.insomnio.client.render.TexturaPesadilla;
 import com.insomnio.red.InsomnioRed;
@@ -30,6 +34,8 @@ public class InsomnioClient implements ClientModInitializer {
 		});
 
 		EntityRendererRegistry.register(InsomnioEntidades.PESADILLA, PesadillaRenderer::new);
+		ModelPredicateProviderRegistry.register(InsomnioItems.FAROL_VIGILIA, Insomnio.id("encendido"),
+				(stack, mundo, entidad, semilla) -> FarolVigiliaItem.encendido(stack) ? 1f : 0f);
 		TexturaPesadilla.registrar();
 
 		HudRenderCallback.EVENT.register(InsomnioHud::render);

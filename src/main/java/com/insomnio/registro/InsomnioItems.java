@@ -1,6 +1,7 @@
 package com.insomnio.registro;
 
 import com.insomnio.Insomnio;
+import com.insomnio.item.FarolVigiliaItem;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
@@ -12,6 +13,9 @@ public final class InsomnioItems {
 	public static final Item HUEVO_PESADILLA = registrar("pesadilla_spawn_egg",
 			new SpawnEggItem(InsomnioEntidades.PESADILLA, 0x1A0F2E, 0xB01030, new Item.Settings()));
 
+	public static final Item FAROL_VIGILIA = registrar("farol_vigilia",
+			new FarolVigiliaItem(new Item.Settings().maxCount(1)));
+
 	private InsomnioItems() {
 	}
 
@@ -21,5 +25,6 @@ public final class InsomnioItems {
 
 	public static void inicializar() {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entradas -> entradas.add(HUEVO_PESADILLA));
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entradas -> entradas.add(FAROL_VIGILIA));
 	}
 }
