@@ -1,0 +1,98 @@
+import java.security.MessageDigest
+
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// Los jars de Alex's Caves y CodxLib NO se versionan (no redistribuimos su código en el repo).
+// Viven en libs/ y, si faltan, se descargan de Modrinth verificando el SHA-1.
+def ensureLib = { String fileName, String url, String sha1 ->
+	def target = file("libs/${fileName}")
+	def hashOf = { File f -> MessageDigest.getInstance('SHA-1').digest(f.bytes).encodeHex().toString() }
+	if (!target.exists()) {
+		target.parentFile.mkdirs()
+		logger.lifecycle("Descargando ${fileName} desde Modrinth...")
+		new URL(url).withInputStream { input -> target.withOutputStream { it << input } }
+	}
+	def actual = hashOf(target)
+	if (actual != sha1) {
+		throw new GradleException("SHA-1 inesperado para ${fileName}: ${actual} (esperado ${sha1})")
+	}
+	return target
+}
+
+def alexsCavesJar = ensureLib(project.alexscaves_file, project.alexscaves_url, project.alexscaves_sha1)
+ensureLib(project.codxlib_file, project.codxlib_url, project.codxlib_sha1)
+
+// Los mixins de Alex's Caves se escribieron con mappings de Mojang: su LivingEntityMixin tiene un campo propio
+// "prevHeadYaw" y un @Shadow de LivingEntity que en Yarn también se llama "prevHeadYaw", y tiny-remapper falla
+// por campo duplicado al remapear nuestro jar. Para compilar usamos una copia del jar sin el paquete mixin
+// (no lo referenciamos); en el cliente/servidor de desarrollo se carga el jar completo.
+def alexsCavesCompileJar = file("build/libs-compile/${project.alexscaves_file.replace('.jar', '-sin-mixins.jar')}")
+if (!alexsCavesCompileJar.exists() || alexsCavesCompileJar.lastModified() < alexsCavesJar.lastModified()) {
+	alexsCavesCompileJar.parentFile.mkdirs()
+	ant.zip(destfile: alexsCavesCompileJar) {
+		zipfileset(src: alexsCavesJar, excludes: 'com/github/alexmodguy/alexscaves/mixin/**')
+	}
+}
+
+repositories {
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"insomnio" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Alex's Caves Continued (modelo del Subterranodon) + su librería CodxLib (Citadel va shaded dentro de AC)
+	modCompileOnly(files(alexsCavesCompileJar))
+	modLocalRuntime(files("libs/${project.alexscaves_file}"))
+	modImplementation(files("libs/${project.codxlib_file}"))
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 17
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+}
