@@ -13,6 +13,101 @@ public class GenerarTexturas {
 
 	public static void main(String[] args) throws Exception {
 		icono();
+		hud();
+	}
+
+	static void hud() throws Exception {
+		// Paleta común: k contorno, w esclerótica, g gris, r rojo, R rojo brillante, o naranja, p pupila, v vena
+		Map<Character, Integer> pal = Map.of(
+				'k', 0xFF120A1C, 'w', 0xFFE8E2EE, 'g', 0xFF6F6880, 'r', 0xFFA0102A, 'R', 0xFFFF3030,
+				'o', 0xFFE07A20, 'p', 0xFF050005, 'v', 0xFFD04050, 's', 0xFF3A2F4A, 'y', 0xFFFFD040);
+		String[][] ojos = {
+				{ // 0: cerrado, tranquilo
+						"................",
+						"................",
+						"................",
+						"................",
+						"................",
+						"................",
+						"..kk........kk..",
+						"...kkkkkkkkkk...",
+						"....k.k..k.k....",
+						"....k.k..k.k....",
+						"................",
+						"................",
+						"................",
+						"................",
+						"................",
+						"................"},
+				{ // 1: entreabierto
+						"................",
+						"................",
+						"................",
+						"................",
+						"................",
+						"....kkkkkkkk....",
+						"..kkssssssssk...",
+						".kwwwwgggwwwwk..",
+						".kwwwggpggwwwk..",
+						"..kkwwgggwwkk...",
+						"....kkkkkkk.....",
+						"................",
+						"................",
+						"................",
+						"................",
+						"................"},
+				{ // 2: abierto, venas
+						"................",
+						"................",
+						"................",
+						".....kkkkkk.....",
+						"...kkwwwwwwkk...",
+						"..kwwvwooowwwk..",
+						".kwwwwooooovwwk.",
+						".kwvwoopppoowwk.",
+						".kwwwoopppoovwk.",
+						".kwwwwooooovwwk.",
+						"..kwwvwooowwwk..",
+						"...kkwwwwwwkk...",
+						".....kkkkkk.....",
+						"................",
+						"................",
+						"................"},
+				{ // 3: desorbitado, rojo
+						"................",
+						"................",
+						"....kkkkkkkk....",
+						"..kkvvwwwwvvkk..",
+						".kvwwvRRRRwvwvk.",
+						".kwvwRRyyRRwwvk.",
+						"kwwvRRRppRRRvwwk",
+						"kvwRRyRppRyRRwvk",
+						"kwvRRRRppRRRRvwk",
+						"kwwvRRRppRRRvwwk",
+						".kvwRRyyyyRRwvk.",
+						".kwvwRRRRRRwvwk.",
+						"..kkvvwwwwvvkk..",
+						"....kkkkkkkk....",
+						"................",
+						"................"},
+		};
+		for (int i = 0; i < ojos.length; i++) {
+			escribir(pixelArt(ojos[i], pal), ASSETS + "textures/gui/ojo_" + i + ".png");
+		}
+
+		// Viñeta: negro con alfa creciente hacia los bordes (se estira a toda la pantalla).
+		int s = 256;
+		BufferedImage vin = new BufferedImage(s, s, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < s; y++) {
+			for (int x = 0; x < s; x++) {
+				double dx = (x + 0.5) / s * 2 - 1, dy = (y + 0.5) / s * 2 - 1;
+				double r = Math.sqrt(dx * dx * 0.9 + dy * dy * 1.1);
+				double a = Math.pow(Math.max(0, Math.min(1, (r - 0.45) / 0.85)), 1.6);
+				int alfa = (int) Math.round(a * 255);
+				vin.setRGB(x, y, (alfa << 24) | 0x05000A);
+			}
+		}
+		escribir(vin, ASSETS + "textures/gui/vinieta.png");
 	}
 
 	static void icono() throws Exception {

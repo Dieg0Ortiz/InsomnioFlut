@@ -1,0 +1,11 @@
+{
+	"nivel.insomnio.0": "Descansado",
+	"nivel.insomnio.1": "Desvelado",
+	"nivel.insomnio.2": "Insomne",
+	"nivel.insomnio.3": "Delirio",
+	"comando.insomnio.estado": "%s lleva %s días sin dormir (%s)",
+	"mensaje.insomnio.no_puedes_dormir": "Las pesadillas no te dejan cerrar los ojos",
+	"subtitulo.insomnio.aleteo": "Algo aletea en la oscuridad",
+	"subtitulo.insomnio.susurro": "Susurros",
+	"subtitulo.insomnio.latido": "Tu corazón late con fuerza"
+}

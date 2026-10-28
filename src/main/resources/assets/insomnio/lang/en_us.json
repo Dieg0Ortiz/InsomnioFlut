@@ -1,0 +1,11 @@
+{
+	"nivel.insomnio.0": "Rested",
+	"nivel.insomnio.1": "Sleepless",
+	"nivel.insomnio.2": "Insomniac",
+	"nivel.insomnio.3": "Delirium",
+	"comando.insomnio.estado": "%s has gone %s days without sleep (%s)",
+	"mensaje.insomnio.no_puedes_dormir": "The nightmares won't let you close your eyes",
+	"subtitulo.insomnio.aleteo": "Something flaps in the dark",
+	"subtitulo.insomnio.susurro": "Whispers",
+	"subtitulo.insomnio.latido": "Your heart pounds"
+}
