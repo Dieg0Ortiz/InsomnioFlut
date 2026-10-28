@@ -5,6 +5,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Añadido
+- **Pluma Onírica** (`insomnio:pluma_onirica`).
+  - Drop raro de la pesadilla al matarla un jugador: 12 %, +5 % por nivel de Botín.
+  - La pesadilla también puede soltar 0–1 membrana de phantom.
+- **Atrapasueños** (`insomnio:atrapasuenos`).
+  - Bloque decorativo sin colisión.
+  - A ≤ 3 bloques de una cama permite dormir en nivel 3 (Delirio).
+  - Receta: 2 palos, 4 cuerdas y 1 Pluma Onírica.
+- **Té de Valeriana** (`insomnio:te_valeriana`).
+  - Se bebe y baja el insomnio 1 nivel; deja una botella de vidrio.
+  - Enfriamiento de 5 min.
+  - Receta: botella de agua, 2 flores pequeñas y azúcar.
 - **Luz que ahuyenta.**
   - Las pesadillas huyen de las zonas con luz ≥ 12, abren su círculo para no entrar en ellas y no aparecen dentro.
   - No pueden agarrarte si estás parado en luz ≥ 12.

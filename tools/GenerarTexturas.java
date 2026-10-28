@@ -14,6 +14,102 @@ public class GenerarTexturas {
 	public static void main(String[] args) throws Exception {
 		icono();
 		hud();
+		objetos();
+	}
+
+	static void objetos() throws Exception {
+		// k contorno, c cadena, g/G oro, y/Y/o luz, p/q vidrio apagado
+		Map<Character, Integer> farol = Map.of(
+				'k', 0xFF241B2E, 'c', 0xFF6A6A7A, 'g', 0xFFB08A2E, 'G', 0xFFF2D27A,
+				'y', 0xFFFFF7C8, 'Y', 0xFFFFD25A, 'o', 0xFFFF9A3A, 'p', 0xFF3A3550, 'q', 0xFF262238);
+		String[] farolEncendido = {
+				"................",
+				".......kk.......",
+				"......kcck......",
+				".......kk.......",
+				".....kkkkkk.....",
+				"....kGGGGGGk....",
+				"....kgkkkkgk....",
+				"....kgYyyYgk....",
+				"....kgyyyygk....",
+				"....kgyooygk....",
+				"....kgYyyYgk....",
+				"....kgkkkkgk....",
+				"....kGGGGGGk....",
+				".....kkkkkk.....",
+				"................",
+				"................"};
+		escribir(pixelArt(farolEncendido, farol), ASSETS + "textures/item/farol_vigilia.png");
+		String[] farolApagado = new String[farolEncendido.length];
+		for (int i = 0; i < farolEncendido.length; i++) {
+			farolApagado[i] = farolEncendido[i].replace('y', 'p').replace('Y', 'q').replace('o', 'q');
+		}
+		escribir(pixelArt(farolApagado, farol), ASSETS + "textures/item/farol_vigilia_apagado.png");
+
+		// Pluma Onírica: violeta con raquis claro y punta roja
+		Map<Character, Integer> pluma = Map.of(
+				'k', 0xFF1A0F2E, 'v', 0xFF5B3A8E, 'V', 0xFF8E6BD0, 'w', 0xFFE6DDF2, 'r', 0xFFC0203A, 'R', 0xFFFF4060);
+		escribir(pixelArt(new String[]{
+				"................",
+				"...........kk...",
+				"..........kRRk..",
+				".........kVrRk..",
+				"........kVVwrk..",
+				".......kVVwVvk..",
+				"......kVVwVvk...",
+				".....kVVwVvk....",
+				"....kVVwVvk.....",
+				"...kvVwVvk......",
+				"...kvwVvk.......",
+				"...kwvvk........",
+				"..kwkkk.........",
+				".kwk............",
+				".kk.............",
+				"................"}, pluma), ASSETS + "textures/item/pluma_onirica.png");
+
+		// Té de Valeriana: botella con infusión ámbar y una flor
+		Map<Character, Integer> te = Map.of(
+				'k', 0xFF2A2030, 'b', 0xFFBFD8E8, 'B', 0xFFEAF4FA, 't', 0xFFB8862E, 'T', 0xFFE0B04A,
+				'f', 0xFFF2E6FF, 'F', 0xFFC9A6F0, 'l', 0xFF5E8C3A, 'c', 0xFF8A6A4A);
+		escribir(pixelArt(new String[]{
+				"................",
+				"......kkkk......",
+				"......kcck......",
+				".......kk..fF...",
+				"......kbbk.Ff...",
+				"......kbBk..l...",
+				".....kbbbBk.l...",
+				"....kbbbbbBkl...",
+				"....kTTTTTTk....",
+				"....kTtTTtTk....",
+				"....ktTTtTTk....",
+				"....kTtTTtTk....",
+				"....kttTTttk....",
+				".....kkkkkk.....",
+				"................",
+				"................"}, te), ASSETS + "textures/item/te_valeriana.png");
+
+		// Atrapasueños: aro de madera, red de cuerda, cuentas y plumas colgantes
+		Map<Character, Integer> atrapa = Map.of(
+				'm', 0xFF6B4A2B, 'M', 0xFF8E6A3E, 's', 0xFFE8E0D0, 'a', 0xFF7AC0E0, 'v', 0xFF5B3A8E,
+				'V', 0xFF8E6BD0, 'r', 0xFFC0203A);
+		escribir(pixelArt(new String[]{
+				".......ss.......",
+				".....MmmmmM.....",
+				"....m.s.s..m....",
+				"...m..s.s...m...",
+				"...m.sssss..m...",
+				"...ms..a..s.m...",
+				"...m.sssss..m...",
+				"....m.s.s..m....",
+				".....MmmmmM.....",
+				"....s...s...s...",
+				"....s...a...s...",
+				"....V...s...V...",
+				"...VvV.VvV.VvV..",
+				"...VvV.VrV.VvV..",
+				"....v...v...v...",
+				"................"}, atrapa), ASSETS + "textures/block/atrapasuenos.png");
 	}
 
 	static void hud() throws Exception {

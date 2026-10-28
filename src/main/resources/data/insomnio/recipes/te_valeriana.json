@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{"fabric:type": "fabric:nbt", "base": {"item": "minecraft:potion"}, "nbt": {"Potion": "minecraft:water"}},
+		{"tag": "minecraft:small_flowers"},
+		{"tag": "minecraft:small_flowers"},
+		{"item": "minecraft:sugar"}
+	],
+	"result": {"item": "insomnio:te_valeriana"}
+}

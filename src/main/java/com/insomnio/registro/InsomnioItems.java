@@ -2,6 +2,8 @@ package com.insomnio.registro;
 
 import com.insomnio.Insomnio;
 import com.insomnio.item.FarolVigiliaItem;
+import com.insomnio.item.TeValerianaItem;
+import net.minecraft.util.Rarity;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
@@ -16,6 +18,12 @@ public final class InsomnioItems {
 	public static final Item FAROL_VIGILIA = registrar("farol_vigilia",
 			new FarolVigiliaItem(new Item.Settings().maxCount(1)));
 
+	public static final Item PLUMA_ONIRICA = registrar("pluma_onirica",
+			new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
+
+	public static final Item TE_VALERIANA = registrar("te_valeriana",
+			new TeValerianaItem(new Item.Settings().maxCount(16)));
+
 	private InsomnioItems() {
 	}
 
@@ -26,5 +34,8 @@ public final class InsomnioItems {
 	public static void inicializar() {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entradas -> entradas.add(HUEVO_PESADILLA));
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entradas -> entradas.add(FAROL_VIGILIA));
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entradas -> entradas.add(PLUMA_ONIRICA));
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(entradas -> entradas.add(TE_VALERIANA));
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entradas -> entradas.add(InsomnioBloques.ATRAPASUENOS_ITEM));
 	}
 }

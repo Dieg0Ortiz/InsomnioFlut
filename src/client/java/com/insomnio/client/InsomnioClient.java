@@ -3,7 +3,10 @@ package com.insomnio.client;
 import com.insomnio.Insomnio;
 import com.insomnio.client.render.MarionetaSubterranodon;
 import com.insomnio.item.FarolVigiliaItem;
+import com.insomnio.registro.InsomnioBloques;
 import com.insomnio.registro.InsomnioItems;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import com.insomnio.client.render.PesadillaRenderer;
 import com.insomnio.client.render.TexturaPesadilla;
@@ -34,6 +37,7 @@ public class InsomnioClient implements ClientModInitializer {
 		});
 
 		EntityRendererRegistry.register(InsomnioEntidades.PESADILLA, PesadillaRenderer::new);
+		BlockRenderLayerMap.INSTANCE.putBlock(InsomnioBloques.ATRAPASUENOS, RenderLayer.getCutout());
 		ModelPredicateProviderRegistry.register(InsomnioItems.FAROL_VIGILIA, Insomnio.id("encendido"),
 				(stack, mundo, entidad, semilla) -> FarolVigiliaItem.encendido(stack) ? 1f : 0f);
 		TexturaPesadilla.registrar();

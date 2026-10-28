@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "insomnio:block/atrapasuenos",
+		"particle": "insomnio:block/atrapasuenos"
+	}
+}

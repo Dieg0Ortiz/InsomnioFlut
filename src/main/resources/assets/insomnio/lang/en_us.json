@@ -24,5 +24,10 @@
 	"item.insomnio.farol_vigilia": "Vigil Lantern",
 	"tooltip.insomnio.farol_combustible": "Fuel: %s:%s",
 	"tooltip.insomnio.farol_uso": "Hold it to keep nightmares away. Right-click: refuel with glowstone dust.",
-	"mensaje.insomnio.farol_sin_glowstone": "You need glowstone dust to refuel the lantern"
+	"mensaje.insomnio.farol_sin_glowstone": "You need glowstone dust to refuel the lantern",
+	"item.insomnio.pluma_onirica": "Dream Feather",
+	"item.insomnio.te_valeriana": "Valerian Tea",
+	"block.insomnio.atrapasuenos": "Dreamcatcher",
+	"tooltip.insomnio.te_valeriana": "Lowers your insomnia by one level.",
+	"mensaje.insomnio.te_calma": "The tea calms you: you are now %s"
 }

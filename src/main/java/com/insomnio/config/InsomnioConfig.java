@@ -58,8 +58,6 @@ public class InsomnioConfig {
 	public double radioAcechoNivel1 = 26;
 	public double radioAcechoNivel2 = 16;
 	public double radioAcechoNivel3 = 12;
-	/** Probabilidad (0-1) de soltar una Pluma Onírica al morir a manos de un jugador. */
-	public double probabilidadPluma = 0.12;
 
 	// --- Picada y agarre ---
 	public int cooldownPicadaNivel2Min = 160;
@@ -100,6 +98,12 @@ public class InsomnioConfig {
 	/** Combustible máximo del farol, en ticks sosteniéndolo (6000 = 5 min). */
 	public int combustibleMaximoFarol = 6000;
 	public int combustiblePorGlowstone = 1500;
+
+	// --- Curas ---
+	/** Distancia máxima (bloques) entre la cama y un Atrapasueños para poder dormir en Delirio. */
+	public int radioAtrapasuenos = 3;
+	/** Enfriamiento del Té de Valeriana en ticks (6000 = 5 min). */
+	public int cooldownTe = 6000;
 
 	// --- Cliente ---
 	public boolean hudMostrarOjo = true;
