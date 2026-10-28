@@ -41,6 +41,26 @@ public class InsomnioConfig {
 	public int intervaloNauseaNivel3 = 900;
 	public int duracionNauseaNivel3 = 140;
 
+	// --- Pesadillas: aparición ---
+	public int maxPesadillasNivel1 = 1;
+	public int maxPesadillasNivel2 = 2;
+	public int maxPesadillasNivel3 = 4;
+	/** Cada cuántos ticks se intenta generar una pesadilla por jugador. */
+	public int intervaloSpawn = 100;
+	public double probabilidadSpawn = 0.4;
+	/** Fuera de la noche solo aparecen si la luz en el jugador es menor o igual a esto. */
+	public int luzMaximaSpawn = 7;
+
+	// --- Pesadillas: atributos y vuelo ---
+	public double vidaPesadilla = 24;
+	public double velocidadVuelo = 0.45;
+	public double multiplicadorVelocidadNivel3 = 1.4;
+	public double radioAcechoNivel1 = 26;
+	public double radioAcechoNivel2 = 16;
+	public double radioAcechoNivel3 = 12;
+	/** Probabilidad (0-1) de soltar una Pluma Onírica al morir a manos de un jugador. */
+	public double probabilidadPluma = 0.12;
+
 	// --- Cliente ---
 	public boolean hudMostrarOjo = true;
 	/** Desplazamiento del ojo respecto a su posición por defecto (a la derecha de la hotbar). */
@@ -60,6 +80,23 @@ public class InsomnioConfig {
 			default -> 0;
 		};
 		return Math.round(dias * 24000);
+	}
+
+	public int maxPesadillas(int nivel) {
+		return switch (nivel) {
+			case 1 -> maxPesadillasNivel1;
+			case 2 -> maxPesadillasNivel2;
+			case 3 -> maxPesadillasNivel3;
+			default -> 0;
+		};
+	}
+
+	public double radioAcecho(int nivel) {
+		return switch (nivel) {
+			case 1 -> radioAcechoNivel1;
+			case 2 -> radioAcechoNivel2;
+			default -> radioAcechoNivel3;
+		};
 	}
 
 	public static void cargar() {

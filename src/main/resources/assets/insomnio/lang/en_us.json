@@ -7,5 +7,13 @@
 	"mensaje.insomnio.no_puedes_dormir": "The nightmares won't let you close your eyes",
 	"subtitulo.insomnio.aleteo": "Something flaps in the dark",
 	"subtitulo.insomnio.susurro": "Whispers",
-	"subtitulo.insomnio.latido": "Your heart pounds"
+	"subtitulo.insomnio.latido": "Your heart pounds",
+	"entity.insomnio.pesadilla": "Nightmare",
+	"item.insomnio.pesadilla_spawn_egg": "Nightmare Spawn Egg",
+	"subtitulo.insomnio.pesadilla.ambiente": "Nightmare shrieks",
+	"subtitulo.insomnio.pesadilla.herida": "Nightmare hurts",
+	"subtitulo.insomnio.pesadilla.muerte": "Nightmare dies",
+	"subtitulo.insomnio.pesadilla.chillido": "Nightmare dives",
+	"subtitulo.insomnio.pesadilla.aparecer": "Something is watching you",
+	"subtitulo.insomnio.pesadilla.desvanecer": "Nightmare fades away"
 }

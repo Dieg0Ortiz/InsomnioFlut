@@ -2,7 +2,9 @@
 	"required": true,
 	"package": "com.insomnio.mixin.client",
 	"compatibilityLevel": "JAVA_17",
-	"client": [],
+	"client": [
+		"SubterranodonEntityAccessor"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	}

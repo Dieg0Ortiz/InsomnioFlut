@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Añadido
+- **Entidad Pesadilla** (`insomnio:pesadilla`): mob volador hostil propio.
+  - Usa el modelo y las animaciones del Subterranodon de Alex's Caves mediante una "marioneta" de cliente y un accessor mixin. No modifica al Subterranodon.
+  - Textura espectral propia, generada en tiempo de ejecución a partir del mapa UV de AC, más una capa emisiva. Es translúcida con parpadeo y reemplazable por resource pack (`insomnio:textures/entity/pesadilla.png`).
+  - Solo persigue a su soñador (UUID). Si se invoca con huevo o `/summon`, adopta al jugador más cercano.
+  - Acecha volando en círculos (más lejos en nivel 1) y respeta el techo en cuevas.
+  - Se desvanece en humo con sonido al darle el sol, si su soñador baja a nivel 0 o si se desconecta. No se guarda con el chunk.
+  - Sonidos que reutilizan por referencia los eventos del Subterranodon, con tono más grave.
+  - Huevo generador en la pestaña de huevos.
+- **Aparición de pesadillas** cerca de jugadores con nivel ≥ 1: de noche o con luz ≤ 7, detrás del jugador (fuera de su vista), sin sol directo. Máximo 1/2/4 según el nivel; aparición y velocidad configurables.
 - **Sistema de insomnio (3 niveles).**
   - Contador propio de ticks sin dormir guardado en el NBT del jugador (`InsomnioTicksSinDormir`); persiste al reconectar.
   - Dormir al menos 5 s en una cama o morir lo resetea a 0.

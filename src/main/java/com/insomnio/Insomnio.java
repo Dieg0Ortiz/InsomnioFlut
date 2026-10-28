@@ -2,6 +2,9 @@ package com.insomnio;
 
 import com.insomnio.comando.InsomnioComando;
 import com.insomnio.config.InsomnioConfig;
+import com.insomnio.entidad.GeneradorPesadillas;
+import com.insomnio.registro.InsomnioEntidades;
+import com.insomnio.registro.InsomnioItems;
 import com.insomnio.registro.InsomnioSonidos;
 import com.insomnio.sueno.Insomnios;
 import net.fabricmc.api.ModInitializer;
@@ -22,7 +25,10 @@ public class Insomnio implements ModInitializer {
 	public void onInitialize() {
 		InsomnioConfig.cargar();
 		InsomnioSonidos.inicializar();
+		InsomnioEntidades.inicializar();
+		InsomnioItems.inicializar();
 		Insomnios.registrar();
+		GeneradorPesadillas.registrar();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> InsomnioComando.registrar(dispatcher));
 	}
 }

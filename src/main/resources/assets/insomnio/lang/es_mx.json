@@ -7,5 +7,13 @@
 	"mensaje.insomnio.no_puedes_dormir": "Las pesadillas no te dejan cerrar los ojos",
 	"subtitulo.insomnio.aleteo": "Algo aletea en la oscuridad",
 	"subtitulo.insomnio.susurro": "Susurros",
-	"subtitulo.insomnio.latido": "Tu corazón late con fuerza"
+	"subtitulo.insomnio.latido": "Tu corazón late con fuerza",
+	"entity.insomnio.pesadilla": "Pesadilla",
+	"item.insomnio.pesadilla_spawn_egg": "Huevo generador de pesadilla",
+	"subtitulo.insomnio.pesadilla.ambiente": "Pesadilla chilla",
+	"subtitulo.insomnio.pesadilla.herida": "Pesadilla herida",
+	"subtitulo.insomnio.pesadilla.muerte": "Pesadilla muere",
+	"subtitulo.insomnio.pesadilla.chillido": "Pesadilla se lanza en picada",
+	"subtitulo.insomnio.pesadilla.aparecer": "Algo te observa",
+	"subtitulo.insomnio.pesadilla.desvanecer": "Pesadilla se desvanece"
 }
