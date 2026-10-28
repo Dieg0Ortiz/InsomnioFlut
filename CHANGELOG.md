@@ -2,9 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## [Sin publicar]
+## [0.1.0] - 2026-10-28
 
 ### Añadido
+- **Documentación**: README con todas las mecánicas, recetas, comandos, opciones de configuración y personalización con resource packs.
+- Traducciones `es_mx` y `en_us` completas (31 claves cada una).
 - **Pluma Onírica** (`insomnio:pluma_onirica`).
   - Drop raro de la pesadilla al matarla un jugador: 12 %, +5 % por nivel de Botín.
   - La pesadilla también puede soltar 0–1 membrana de phantom.
