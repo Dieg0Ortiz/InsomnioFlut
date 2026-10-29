@@ -1,0 +1,10 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"tiene_sugar": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["minecraft:sugar"]}]}},
+		"tiene_glass_bottle": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["minecraft:glass_bottle"]}]}},
+		"tiene_receta": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "insomnio:te_valeriana"}}
+	},
+	"requirements": [["tiene_sugar", "tiene_glass_bottle", "tiene_receta"]],
+	"rewards": {"recipes": ["insomnio:te_valeriana"]}
+}

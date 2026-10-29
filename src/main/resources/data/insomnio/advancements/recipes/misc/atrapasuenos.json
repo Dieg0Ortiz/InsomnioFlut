@@ -1,0 +1,10 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"tiene_string": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["minecraft:string"]}]}},
+		"tiene_pluma_onirica": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["insomnio:pluma_onirica"]}]}},
+		"tiene_receta": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "insomnio:atrapasuenos"}}
+	},
+	"requirements": [["tiene_string", "tiene_pluma_onirica", "tiene_receta"]],
+	"rewards": {"recipes": ["insomnio:atrapasuenos"]}
+}

@@ -1,0 +1,10 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"tiene_lantern": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["minecraft:lantern"]}]}},
+		"tiene_glowstone_dust": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["minecraft:glowstone_dust"]}]}},
+		"tiene_receta": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "insomnio:farol_vigilia"}}
+	},
+	"requirements": [["tiene_lantern", "tiene_glowstone_dust", "tiene_receta"]],
+	"rewards": {"recipes": ["insomnio:farol_vigilia"]}
+}

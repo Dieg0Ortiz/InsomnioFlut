@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Añadido
+- Receta de la **Pluma Onírica** (sin forma): pluma + fragmento de amatista + perla de ender. Antes solo caía de las pesadillas (12 %), así que el Atrapasueños casi no se podía craftear.
+- Logros de receta (`advancements/recipes/misc/`): las recetas del Atrapasueños, la Pluma Onírica, el Farol de Vigilia y el Té de Valeriana aparecen en el libro de recetas al conseguir alguno de sus ingredientes.
+
 ### Corregido
 - Iconos del efecto en el orden correcto: el ojo abierto es Insomnio I y el ojo cerrado con las tres marcas es Insomnio III (estaban invertidos).
 

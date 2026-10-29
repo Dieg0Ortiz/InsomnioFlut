@@ -1,0 +1,10 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"tiene_feather": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["minecraft:feather"]}]}},
+		"tiene_amethyst_shard": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["minecraft:amethyst_shard"]}]}},
+		"tiene_receta": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "insomnio:pluma_onirica"}}
+	},
+	"requirements": [["tiene_feather", "tiene_amethyst_shard", "tiene_receta"]],
+	"rewards": {"recipes": ["insomnio:pluma_onirica"]}
+}

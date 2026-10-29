@@ -95,7 +95,7 @@ No te agarran si estás en creativo/espectador, volando con élitros, dentro de 
 | **Atrapasueños** (bloque) | Colocado a **≤ 3 bloques de la cama**, te deja dormir aunque estés en Delirio (nivel 3). |
 | **Té de Valeriana** | Bébelo para **bajar 1 nivel** de insomnio. Enfriamiento de 5 min. Deja la botella de vidrio. |
 
-La **Pluma Onírica** es un drop raro de las pesadillas cuando las mata un jugador: 12 %, +5 % por nivel de Botín. También pueden soltar membrana de phantom.
+La **Pluma Onírica** se craftea (ver Recetas) o es un drop raro de las pesadillas cuando las mata un jugador: 12 %, +5 % por nivel de Botín. También pueden soltar membrana de phantom.
 
 ---
 
@@ -116,6 +116,13 @@ La **Pluma Onírica** es un drop raro de las pesadillas cuando las mata un jugad
          [cuerda]
 ```
 2 palos, 4 cuerdas, 1 Pluma Onírica.
+
+**Pluma Onírica** (sin forma)
+```
+[pluma] [fragmento de amatista] [perla de ender]
+```
+
+Todas las recetas aparecen en el libro de recetas al conseguir alguno de sus ingredientes.
 
 **Té de Valeriana** (sin forma)
 Botella de agua + 2 flores pequeñas (cualquiera) + azúcar.
