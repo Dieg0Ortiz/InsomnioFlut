@@ -2,10 +2,14 @@ package com.insomnio.bloque;
 
 import com.insomnio.config.InsomnioConfig;
 import com.insomnio.item.FarolVigiliaItem;
+import com.insomnio.registro.InsomnioBloques;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LanternBlock;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.entity.BlockEntityTicker;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
@@ -15,42 +19,43 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Farol de Vigilia colocado: de pie o colgado, como el farol vanilla. Encendido da luz 15 y una zona segura de
- * {@code radioFarol} bloques que las pesadillas no cruzan. Colocado no gasta combustible: lo guarda en su
- * block entity y lo devuelve al item al romperlo. Clic derecho con polvo de glowstone lo recarga.
+ * Farol de Vigilia colocado: de pie o colgado, como el farol vanilla. Su luz ({@link #LUZ}, 0-15) y su zona segura
+ * dependen del combustible que le queda, que se sigue gastando mientras está colocado. Sin combustible no alumbra
+ * ni ahuyenta pesadillas. Clic derecho con polvo de glowstone lo recarga (con Shift, todo el montón que quepa).
  */
 public class FarolVigiliaBlock extends LanternBlock implements BlockEntityProvider {
-	public static final BooleanProperty LIT = Properties.LIT;
+	public static final IntProperty LUZ = Properties.LEVEL_15;
 
 	public FarolVigiliaBlock(Settings settings) {
 		super(settings);
-		// Encendido por defecto: los shaders (Iris) y mods de luz dinámica leen la luz del estado por defecto
-		// del bloque para iluminar el item en la mano.
-		setDefaultState(getDefaultState().with(LIT, true));
+		// Luz 15 en el estado por defecto: los shaders (Iris) leen la luz del estado por defecto del bloque para
+		// iluminar el item en la mano.
+		setDefaultState(getDefaultState().with(LUZ, 15));
 	}
 
 	@Override
-	protected void appendProperties(StateManager.Builder<net.minecraft.block.Block, BlockState> builder) {
+	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
 		super.appendProperties(builder);
-		builder.add(LIT);
+		builder.add(LUZ);
 	}
 
 	@Nullable
 	@Override
 	public BlockState getPlacementState(ItemPlacementContext contexto) {
 		BlockState estado = super.getPlacementState(contexto);
-		return estado == null ? null : estado.with(LIT, FarolVigiliaItem.getCombustible(contexto.getStack()) > 0);
+		return estado == null ? null : estado.with(LUZ, FarolVigiliaItem.luzDe(FarolVigiliaItem.getCombustible(contexto.getStack())));
 	}
 
 	@Override
@@ -67,15 +72,16 @@ public class FarolVigiliaBlock extends LanternBlock implements BlockEntityProvid
 			return ActionResult.PASS;
 		}
 		InsomnioConfig config = InsomnioConfig.get();
-		if (farol.getCombustible() >= config.combustibleMaximoFarol) {
+		int espacio = MathHelper.ceilDiv(config.combustibleMaximoFarol - farol.getCombustible(), config.combustiblePorGlowstone);
+		if (espacio <= 0) {
 			return ActionResult.PASS;
 		}
 		if (!mundo.isClient) {
+			int polvos = jugador.isSneaking() ? Math.min(espacio, enMano.getCount()) : 1;
 			if (!jugador.getAbilities().creativeMode) {
-				enMano.decrement(1);
+				enMano.decrement(polvos);
 			}
-			farol.setCombustible(Math.min(config.combustibleMaximoFarol, farol.getCombustible() + config.combustiblePorGlowstone));
-			mundo.setBlockState(pos, estado.with(LIT, true));
+			farol.setCombustible(farol.getCombustible() + polvos * config.combustiblePorGlowstone);
 			mundo.playSound(null, pos, SoundEvents.BLOCK_RESPAWN_ANCHOR_CHARGE, SoundCategory.BLOCKS, 0.6f, 1.4f);
 		}
 		return ActionResult.success(mundo.isClient);
@@ -83,7 +89,8 @@ public class FarolVigiliaBlock extends LanternBlock implements BlockEntityProvid
 
 	@Override
 	public void randomDisplayTick(BlockState estado, World mundo, BlockPos pos, Random random) {
-		if (estado.get(LIT) && random.nextInt(3) == 0) {
+		int luz = estado.get(LUZ);
+		if (luz > 0 && random.nextInt(18) < luz) {
 			mundo.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.3 + random.nextDouble() * 0.4,
 					pos.getY() + 0.2 + random.nextDouble() * 0.5, pos.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.01, 0);
 		}
@@ -93,5 +100,12 @@ public class FarolVigiliaBlock extends LanternBlock implements BlockEntityProvid
 	@Override
 	public BlockEntity createBlockEntity(BlockPos pos, BlockState estado) {
 		return new FarolVigiliaBlockEntity(pos, estado);
+	}
+
+	@Nullable
+	@Override
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World mundo, BlockState estado, BlockEntityType<T> tipo) {
+		return mundo.isClient || tipo != InsomnioBloques.FAROL_VIGILIA_ENTIDAD ? null
+				: (m, pos, est, entidad) -> ((FarolVigiliaBlockEntity) entidad).tick();
 	}
 }

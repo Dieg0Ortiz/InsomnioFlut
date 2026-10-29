@@ -14,7 +14,7 @@ public final class LuzSegura {
 
 	public static int nivelLuz(World mundo, Vec3d pos) {
 		int luz = mundo.getLightLevel(BlockPos.ofFloored(pos));
-		return dentroDeFarol(mundo, pos) || FarolesColocados.cerca(mundo, pos, InsomnioConfig.get().radioFarol) ? Math.max(luz, 15) : luz;
+		return dentroDeFarol(mundo, pos) || FarolesColocados.cerca(mundo, pos) ? Math.max(luz, 15) : luz;
 	}
 
 	public static boolean esSegura(World mundo, Vec3d pos) {
@@ -27,9 +27,9 @@ public final class LuzSegura {
 	}
 
 	private static boolean dentroDeFarol(World mundo, Vec3d pos) {
-		double radio = InsomnioConfig.get().radioFarol;
 		for (PlayerEntity jugador : mundo.getPlayers()) {
-			if (!jugador.isSpectator() && jugador.squaredDistanceTo(pos) <= radio * radio && FarolVigiliaItem.llevaFarolEncendido(jugador)) {
+			double radio = FarolVigiliaItem.radioDe(FarolVigiliaItem.luzEnMano(jugador));
+			if (!jugador.isSpectator() && radio > 0 && jugador.squaredDistanceTo(pos) <= radio * radio) {
 				return true;
 			}
 		}

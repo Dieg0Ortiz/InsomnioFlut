@@ -4,6 +4,7 @@
 		"layer0": "insomnio:item/farol_vigilia_apagado"
 	},
 	"overrides": [
-		{"predicate": {"insomnio:encendido": 1}, "model": "insomnio:item/farol_vigilia_encendido"}
+		{"predicate": {"insomnio:encendido": 0.01}, "model": "insomnio:item/farol_vigilia_tenue"},
+		{"predicate": {"insomnio:encendido": 0.5}, "model": "insomnio:item/farol_vigilia_encendido"}
 	]
 }

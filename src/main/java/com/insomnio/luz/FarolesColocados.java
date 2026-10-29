@@ -2,6 +2,8 @@ package com.insomnio.luz;
 
 import com.insomnio.bloque.FarolVigiliaBlock;
 import com.insomnio.bloque.FarolVigiliaBlockEntity;
+import com.insomnio.config.InsomnioConfig;
+import com.insomnio.item.FarolVigiliaItem;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.block.BlockState;
@@ -38,16 +40,22 @@ public final class FarolesColocados {
 		});
 	}
 
-	/** ¿Hay un farol colocado y encendido a menos de {@code radio} bloques? */
-	public static boolean cerca(World mundo, Vec3d pos, double radio) {
+	/** ¿Está la posición dentro de la zona segura de algún farol colocado? El radio depende de su luz. */
+	public static boolean cerca(World mundo, Vec3d pos) {
 		Set<BlockPos> faroles = FAROLES.get(mundo);
 		if (faroles == null) {
 			return false;
 		}
+		// Descarte rápido con el radio máximo antes de leer el estado del bloque.
+		double maximo = InsomnioConfig.get().radioFarol * InsomnioConfig.get().radioFarol;
 		for (BlockPos farol : faroles) {
-			if (farol.getSquaredDistanceFromCenter(pos.x, pos.y, pos.z) <= radio * radio) {
-				BlockState estado = mundo.getBlockState(farol);
-				if (estado.getBlock() instanceof FarolVigiliaBlock && estado.get(FarolVigiliaBlock.LIT)) {
+			if (farol.getSquaredDistanceFromCenter(pos.x, pos.y, pos.z) > maximo) {
+				continue;
+			}
+			BlockState estado = mundo.getBlockState(farol);
+			if (estado.getBlock() instanceof FarolVigiliaBlock) {
+				double radio = FarolVigiliaItem.radioDe(estado.get(FarolVigiliaBlock.LUZ));
+				if (radio > 0 && farol.getSquaredDistanceFromCenter(pos.x, pos.y, pos.z) <= radio * radio) {
 					return true;
 				}
 			}

@@ -82,11 +82,13 @@ No te agarran si estás en creativo/espectador, volando con élitros, dentro de 
 ### B) La luz
 
 - Las pesadillas **evitan las zonas con luz ≥ 12**: no entran, huyen de ellas y no pueden agarrarte si estás parado en una.
-- **Farol de Vigilia:** sostenlo en cualquier mano y genera una zona segura de 6 bloques alrededor tuyo.
-  - Gasta combustible mientras lo sostienes. Lleno dura 5 min; la barra del item muestra cuánto le queda.
-  - **Clic derecho al aire** con polvo de glowstone en el inventario lo recarga (+75 s por polvo).
-  - **Clic derecho sobre un bloque lo coloca**, de pie o colgado del techo como el farol vanilla. Colocado y con combustible da **luz 15** y la misma zona segura de 6 bloques, sin gastar combustible. Al romperlo (con cualquier herramienta, más rápido con pico) vuelve con el combustible que tenía. Clic derecho al farol colocado con polvo de glowstone en la mano lo recarga y lo enciende.
-  - **En la mano ilumina con shaders**: Iris toma la luz del bloque del item (15). Sin shaders, instala un mod de luz dinámica como LambDynamicLights; el mod trae `assets/insomnio/dynamiclights/item/farol_vigilia.json` para él.
+- **Farol de Vigilia:** se fabrica **vacío y apagado**. Hay que cargarlo con polvo de glowstone para que funcione.
+  - **Cada polvo de glowstone** le da 2,5 min de combustible; con **8 polvos** queda lleno (20 min).
+  - **Su luz depende del combustible**: lleno da luz 15, y mientras menos le quede, menos alumbra (vacío, 0). La zona segura también se encoge: 6 bloques lleno, proporcional por debajo. Vacío no ahuyenta nada.
+  - La textura cambia según la carga: apagado (oscuro), tenue (luz 1–7) y encendido (luz 8–15). La barra del item muestra cuánto le queda.
+  - **En la mano** gasta combustible mientras lo sostienes. **Clic derecho al aire** lo recarga con 1 polvo de glowstone del inventario; **Shift + clic derecho**, con todos los que quepan. En creativo pide el polvo pero no lo gasta.
+  - **Clic derecho sobre un bloque lo coloca**, de pie o colgado del techo como el farol vanilla. **Colocado también gasta combustible** y se va apagando poco a poco. Clic derecho al farol con polvo de glowstone en la mano lo recarga (Shift: todo lo que quepa). Al romperlo (con cualquier herramienta, más rápido con pico) vuelve con el combustible que le quedaba.
+  - **En la mano ilumina con shaders**: Iris toma la luz del bloque del item (15). Sin shaders, instala un mod de luz dinámica como LambDynamicLights; el mod trae `assets/insomnio/dynamiclights/item/farol_vigilia.json` para él. Esos mods no leen el combustible, así que en la mano alumbra aunque esté vacío.
 
 ### C) Curar el insomnio
 
@@ -179,8 +181,8 @@ Se crea al iniciar el juego. Si falta alguna opción, se rellena con el valor po
 | `ticksMinimosEntrePulsos` | 2 | Anti-macro: máximo 10 pulsos/s. |
 | `ticksAturdida`, `duracionCaidaLentaTrasForcejeo` | 60, 100 | Después de liberarte. |
 | `teclaForcejeo` | `key.keyboard.space` | Tecla del forcejeo. |
-| `luzSegura`, `radioFarol` | 12, 6 | La luz que ahuyenta. |
-| `combustibleMaximoFarol`, `combustiblePorGlowstone` | 6000, 1500 | Combustible del farol (ticks). |
+| `luzSegura`, `radioFarol` | 12, 6 | La luz que ahuyenta y el radio de la zona del farol lleno. |
+| `combustibleMaximoFarol`, `combustiblePorGlowstone` | 24000, 3000 | Combustible del farol (ticks): 20 min lleno, 2,5 min por polvo. |
 | `radioAtrapasuenos`, `cooldownTe` | 3, 6000 | Curas. |
 | `vinietaNivel1` / `2` / `3` | 0.35 / 0.6 / 0.85 | Intensidad de la viñeta. |
 | `probabilidadSonidoAmbiente` | 0.002 | Aleteos y susurros (por tick, × nivel). |

@@ -23,8 +23,9 @@ import java.util.List;
 
 /**
  * Farol de Vigilia: sostenido (en cualquier mano) y con combustible, crea alrededor del jugador una zona de luz
- * segura que las pesadillas no cruzan. Gasta combustible mientras se sostiene; clic derecho lo recarga con polvo de
- * glowstone del inventario. Un farol recién fabricado viene lleno. Clic derecho sobre un bloque lo coloca
+ * segura que las pesadillas no cruzan. Su luz y el radio de la zona dependen del combustible que le queda, que se
+ * gasta mientras se sostiene. Clic derecho al aire lo recarga con polvo de glowstone del inventario (con Shift, todo
+ * lo que quepa). Un farol recién fabricado viene vacío y apagado. Clic derecho sobre un bloque lo coloca
  * ({@link com.insomnio.bloque.FarolVigiliaBlock}).
  */
 public class FarolVigiliaItem extends BlockItem {
@@ -37,19 +38,34 @@ public class FarolVigiliaItem extends BlockItem {
 	public static int getCombustible(ItemStack stack) {
 		var nbt = stack.getNbt();
 		int maximo = InsomnioConfig.get().combustibleMaximoFarol;
-		return nbt != null && nbt.contains(NBT_COMBUSTIBLE) ? MathHelper.clamp(nbt.getInt(NBT_COMBUSTIBLE), 0, maximo) : maximo;
+		return nbt == null ? 0 : MathHelper.clamp(nbt.getInt(NBT_COMBUSTIBLE), 0, maximo);
 	}
 
 	public static void setCombustible(ItemStack stack, int valor) {
 		stack.getOrCreateNbt().putInt(NBT_COMBUSTIBLE, Math.max(0, valor));
 	}
 
+	/** Nivel de luz (0-15) según el combustible: 0 vacío, 15 lleno, al menos 1 mientras quede algo. */
+	public static int luzDe(int combustible) {
+		return combustible <= 0 ? 0 : Math.max(1, MathHelper.ceil(15.0 * combustible / InsomnioConfig.get().combustibleMaximoFarol));
+	}
+
+	/** Radio de la zona segura para un nivel de luz: {@code radioFarol} con luz 15, proporcional por debajo. */
+	public static double radioDe(int luz) {
+		return InsomnioConfig.get().radioFarol * luz / 15.0;
+	}
+
 	public static boolean encendido(ItemStack stack) {
 		return stack.getItem() instanceof FarolVigiliaItem && getCombustible(stack) > 0;
 	}
 
-	public static boolean llevaFarolEncendido(PlayerEntity jugador) {
-		return encendido(jugador.getMainHandStack()) || encendido(jugador.getOffHandStack());
+	/** Luz del farol más brillante que el jugador lleva en las manos (0 si ninguno). */
+	public static int luzEnMano(PlayerEntity jugador) {
+		return Math.max(luzDeStack(jugador.getMainHandStack()), luzDeStack(jugador.getOffHandStack()));
+	}
+
+	private static int luzDeStack(ItemStack stack) {
+		return stack.getItem() instanceof FarolVigiliaItem ? luzDe(getCombustible(stack)) : 0;
 	}
 
 	@Override
@@ -70,7 +86,7 @@ public class FarolVigiliaItem extends BlockItem {
 				}
 			}
 		} else if (mundo.random.nextInt(4) == 0) {
-			double radio = InsomnioConfig.get().radioFarol;
+			double radio = radioDe(luzDe(getCombustible(stack)));
 			double angulo = mundo.random.nextDouble() * Math.PI * 2;
 			double r = radio * (0.6 + mundo.random.nextDouble() * 0.4);
 			mundo.addParticle(ParticleTypes.END_ROD, jugador.getX() + Math.cos(angulo) * r,
@@ -82,21 +98,25 @@ public class FarolVigiliaItem extends BlockItem {
 	public TypedActionResult<ItemStack> use(World mundo, PlayerEntity jugador, Hand mano) {
 		ItemStack farol = jugador.getStackInHand(mano);
 		InsomnioConfig config = InsomnioConfig.get();
-		if (getCombustible(farol) >= config.combustibleMaximoFarol) {
+		int espacio = MathHelper.ceilDiv(config.combustibleMaximoFarol - getCombustible(farol), config.combustiblePorGlowstone);
+		if (espacio <= 0) {
 			return TypedActionResult.pass(farol);
 		}
 		int ranura = buscarGlowstone(jugador);
-		if (ranura < 0 && !jugador.getAbilities().creativeMode) {
+		if (ranura < 0) {
 			if (!mundo.isClient) {
 				jugador.sendMessage(Text.translatable("mensaje.insomnio.farol_sin_glowstone").formatted(Formatting.GRAY), true);
 			}
 			return TypedActionResult.fail(farol);
 		}
 		if (!mundo.isClient) {
+			// Siempre pide glowstone en el inventario; en creativo no lo gasta.
+			ItemStack glowstone = jugador.getInventory().getStack(ranura);
+			int polvos = jugador.isSneaking() ? Math.min(espacio, glowstone.getCount()) : 1;
 			if (!jugador.getAbilities().creativeMode) {
-				jugador.getInventory().getStack(ranura).decrement(1);
+				glowstone.decrement(polvos);
 			}
-			setCombustible(farol, Math.min(config.combustibleMaximoFarol, getCombustible(farol) + config.combustiblePorGlowstone));
+			setCombustible(farol, Math.min(config.combustibleMaximoFarol, getCombustible(farol) + polvos * config.combustiblePorGlowstone));
 			mundo.playSound(null, jugador.getBlockPos(), SoundEvents.BLOCK_RESPAWN_ANCHOR_CHARGE, SoundCategory.PLAYERS, 0.6f, 1.4f);
 		}
 		return TypedActionResult.success(farol, mundo.isClient);

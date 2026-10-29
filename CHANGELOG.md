@@ -16,6 +16,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Logros de receta (`advancements/recipes/misc/`): las recetas del Atrapasueños, la Pluma Onírica, el Farol de Vigilia y el Té de Valeriana aparecen en el libro de recetas al conseguir alguno de sus ingredientes.
 
 ### Cambiado
+- **El Farol de Vigilia se fabrica vacío y apagado** (sin NBT = 0 de combustible). Hay que cargarlo con polvo de glowstone.
+- **Su luz depende del combustible.** El bloque usa la propiedad `level` (0–15) en lugar de `lit`.
+  - `luz = ceil(15 · combustible / máximo)`, al menos 1 mientras quede algo.
+  - El radio de la zona segura escala igual, en la mano y colocado.
+- **Colocado gasta combustible** (block entity con ticker) y se va apagando poco a poco. Un farol puesto con `/setblock` sin combustible se apaga solo.
+- Tres texturas según la carga: apagado, **tenue** (luz 1–7) y encendido (luz 8–15), en item y bloque.
+- **Recarga.** Shift + clic derecho mete todo el polvo de glowstone que quepa (en la mano o sobre el farol colocado). En creativo pide el polvo pero no lo gasta; antes clic derecho al aire lo recargaba gratis.
+- **Config:** `combustibleMaximoFarol` 6000 → 24000 (20 min) y `combustiblePorGlowstone` 1500 → 3000 (8 polvos lo llenan). Un `config/insomnio.json` existente conserva sus valores.
 - **Texturas nuevas** para el Farol de Vigilia (encendido y apagado, item y bloque), la Pluma Onírica, el Té de Valeriana y el Atrapasueños, con más sombreado al estilo de los objetos vanilla.
   - Siguen generándose desde código propio en `tools/GenerarTexturas.java`; no copian texturas de Minecraft.
 - La clave de traducción del farol pasa a `block.insomnio.farol_vigilia`.

@@ -30,6 +30,8 @@ public class GenerarTexturas {
 			'a', 0xFF8E62D9, 'A', 0xFFD3B5FF);
 	/** Llama de vigilia (1 = núcleo blanco ... 5 = borde naranja). */
 	static final int[] LLAMA = {0xFFFFFFF4, 0xFFFFF3B8, 0xFFFFD97A, 0xFFF2AE55, 0xFFD98A4A};
+	/** Llama tenue: queda poco combustible. */
+	static final int[] LLAMA_TENUE = {0xFFE8C98A, 0xFFD4A45E, 0xFFB07A48, 0xFF84553E, 0xFF5E3C38};
 	/** Vidrio apagado: violeta oscuro con un reflejo en '2'. */
 	static final int[] VIDRIO = {0xFF4A4266, 0xFF3E375A, 0xFF332D4B, 0xFF2B2640, 0xFF241F36};
 
@@ -61,6 +63,7 @@ public class GenerarTexturas {
 				"....KKKKKKKK...."};
 		escribir(pixelArt(icono, paletaFarol(LLAMA)), ASSETS + "textures/item/farol_vigilia.png");
 		escribir(pixelArt(icono, paletaFarol(VIDRIO)), ASSETS + "textures/item/farol_vigilia_apagado.png");
+		escribir(pixelArt(icono, paletaFarol(LLAMA_TENUE)), ASSETS + "textures/item/farol_vigilia_tenue.png");
 
 		// Textura de bloque con el mapa UV de minecraft:block/template_lantern y template_hanging_lantern:
 		// tapa (1,0)-(5,2), cuerpo (0,2)-(6,9), arriba/abajo (0,9)-(6,15), gancho (11,1)-(14,5) y (11,6)-(14,12).
@@ -83,6 +86,7 @@ public class GenerarTexturas {
 				"................"};
 		escribir(pixelArt(bloque, paletaFarol(LLAMA)), ASSETS + "textures/block/farol_vigilia.png");
 		escribir(pixelArt(bloque, paletaFarol(VIDRIO)), ASSETS + "textures/block/farol_vigilia_apagado.png");
+		escribir(pixelArt(bloque, paletaFarol(LLAMA_TENUE)), ASSETS + "textures/block/farol_vigilia_tenue.png");
 	}
 
 	/** Pluma Onírica: pluma diagonal con vexilos en capas violetas que se aclaran hacia la punta. */

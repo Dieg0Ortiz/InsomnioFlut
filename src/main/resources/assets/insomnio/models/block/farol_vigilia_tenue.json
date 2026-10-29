@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/template_lantern",
+	"textures": {
+		"lantern": "insomnio:block/farol_vigilia_tenue"
+	}
+}

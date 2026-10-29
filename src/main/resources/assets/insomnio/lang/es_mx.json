@@ -25,7 +25,7 @@
 	"mensaje.insomnio.forcejea": "¡Forcejea! Pulsa %s",
 	"block.insomnio.farol_vigilia": "Farol de Vigilia",
 	"tooltip.insomnio.farol_combustible": "Combustible: %s:%s",
-	"tooltip.insomnio.farol_uso": "Sostenlo o colócalo para ahuyentar a las pesadillas. Clic derecho al aire (o al farol colocado con glowstone en la mano): recargar con polvo de glowstone.",
+	"tooltip.insomnio.farol_uso": "Sostenlo o colócalo para ahuyentar a las pesadillas; alumbra según su combustible. Clic derecho al aire (o al farol colocado con glowstone en la mano): recargar con polvo de glowstone. Shift: todo lo que quepa.",
 	"mensaje.insomnio.farol_sin_glowstone": "Necesitas polvo de glowstone para recargar el farol",
 	"item.insomnio.pluma_onirica": "Pluma Onírica",
 	"item.insomnio.te_valeriana": "Té de Valeriana",

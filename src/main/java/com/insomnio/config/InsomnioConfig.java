@@ -93,11 +93,12 @@ public class InsomnioConfig {
 	// --- Luz ---
 	/** Nivel de luz desde el que las pesadillas no entran ni pueden agarrarte. */
 	public int luzSegura = 12;
-	/** Radio (bloques) de la zona segura del Farol de Vigilia encendido. */
+	/** Radio (bloques) de la zona segura del Farol de Vigilia lleno; baja en proporción a su luz. */
 	public double radioFarol = 6;
-	/** Combustible máximo del farol, en ticks sosteniéndolo (6000 = 5 min). */
-	public int combustibleMaximoFarol = 6000;
-	public int combustiblePorGlowstone = 1500;
+	/** Combustible máximo del farol en ticks (24000 = 20 min), en la mano o colocado. */
+	public int combustibleMaximoFarol = 24000;
+	/** Combustible por polvo de glowstone (3000 = 2,5 min; 8 polvos lo llenan). */
+	public int combustiblePorGlowstone = 3000;
 
 	// --- Curas ---
 	/** Distancia máxima (bloques) entre la cama y un Atrapasueños para poder dormir en Delirio. */

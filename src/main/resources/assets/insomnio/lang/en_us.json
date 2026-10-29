@@ -25,7 +25,7 @@
 	"mensaje.insomnio.forcejea": "Struggle! Mash %s",
 	"block.insomnio.farol_vigilia": "Vigil Lantern",
 	"tooltip.insomnio.farol_combustible": "Fuel: %s:%s",
-	"tooltip.insomnio.farol_uso": "Hold or place it to keep nightmares away. Right-click in the air (or the placed lantern holding glowstone): refuel with glowstone dust.",
+	"tooltip.insomnio.farol_uso": "Hold or place it to keep nightmares away; its light depends on its fuel. Right-click in the air (or the placed lantern holding glowstone): refuel with glowstone dust. Sneak: as much as fits.",
 	"mensaje.insomnio.farol_sin_glowstone": "You need glowstone dust to refuel the lantern",
 	"item.insomnio.pluma_onirica": "Dream Feather",
 	"item.insomnio.te_valeriana": "Valerian Tea",

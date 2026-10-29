@@ -1,8 +1,10 @@
 {
-	"variants": {
-		"hanging=false,lit=true": {"model": "insomnio:block/farol_vigilia"},
-		"hanging=true,lit=true": {"model": "insomnio:block/farol_vigilia_colgante"},
-		"hanging=false,lit=false": {"model": "insomnio:block/farol_vigilia_apagado"},
-		"hanging=true,lit=false": {"model": "insomnio:block/farol_vigilia_colgante_apagado"}
-	}
+	"multipart": [
+		{"when": {"hanging": "false", "level": "0"}, "apply": {"model": "insomnio:block/farol_vigilia_apagado"}},
+		{"when": {"hanging": "false", "level": "1|2|3|4|5|6|7"}, "apply": {"model": "insomnio:block/farol_vigilia_tenue"}},
+		{"when": {"hanging": "false", "level": "8|9|10|11|12|13|14|15"}, "apply": {"model": "insomnio:block/farol_vigilia"}},
+		{"when": {"hanging": "true", "level": "0"}, "apply": {"model": "insomnio:block/farol_vigilia_colgante_apagado"}},
+		{"when": {"hanging": "true", "level": "1|2|3|4|5|6|7"}, "apply": {"model": "insomnio:block/farol_vigilia_colgante_tenue"}},
+		{"when": {"hanging": "true", "level": "8|9|10|11|12|13|14|15"}, "apply": {"model": "insomnio:block/farol_vigilia_colgante"}}
+	]
 }

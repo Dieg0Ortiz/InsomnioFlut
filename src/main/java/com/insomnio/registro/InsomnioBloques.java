@@ -33,7 +33,7 @@ public final class InsomnioBloques {
 					.solid()
 					.strength(3.5f)
 					.sounds(BlockSoundGroup.LANTERN)
-					.luminance(estado -> estado.get(FarolVigiliaBlock.LIT) ? 15 : 0)
+					.luminance(estado -> estado.get(FarolVigiliaBlock.LUZ))
 					.nonOpaque()));
 
 	public static final BlockEntityType<FarolVigiliaBlockEntity> FAROL_VIGILIA_ENTIDAD = Registry.register(Registries.BLOCK_ENTITY_TYPE,
