@@ -32,7 +32,7 @@ public class InsomnioClient implements ClientModInitializer {
 		});
 
 		EntityRendererRegistry.register(InsomnioEntidades.PESADILLA, PesadillaRenderer::new);
-		BlockRenderLayerMap.INSTANCE.putBlock(InsomnioBloques.ATRAPASUENOS, RenderLayer.getCutout());
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), InsomnioBloques.ATRAPASUENOS, InsomnioBloques.FAROL_VIGILIA);
 		ModelPredicateProviderRegistry.register(InsomnioItems.FAROL_VIGILIA, Insomnio.id("encendido"),
 				(stack, mundo, entidad, semilla) -> FarolVigiliaItem.encendido(stack) ? 1f : 0f);
 		TexturaPesadilla.registrar();

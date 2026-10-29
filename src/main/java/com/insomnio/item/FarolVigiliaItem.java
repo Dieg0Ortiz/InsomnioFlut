@@ -4,7 +4,8 @@ import com.insomnio.config.InsomnioConfig;
 import net.minecraft.client.item.TooltipContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
+import net.minecraft.block.Block;
+import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.particle.ParticleTypes;
@@ -23,13 +24,14 @@ import java.util.List;
 /**
  * Farol de Vigilia: sostenido (en cualquier mano) y con combustible, crea alrededor del jugador una zona de luz
  * segura que las pesadillas no cruzan. Gasta combustible mientras se sostiene; clic derecho lo recarga con polvo de
- * glowstone del inventario. Un farol recién fabricado viene lleno.
+ * glowstone del inventario. Un farol recién fabricado viene lleno. Clic derecho sobre un bloque lo coloca
+ * ({@link com.insomnio.bloque.FarolVigiliaBlock}).
  */
-public class FarolVigiliaItem extends Item {
+public class FarolVigiliaItem extends BlockItem {
 	private static final String NBT_COMBUSTIBLE = "Combustible";
 
-	public FarolVigiliaItem(Settings settings) {
-		super(settings);
+	public FarolVigiliaItem(Block bloque, Settings settings) {
+		super(bloque, settings);
 	}
 
 	public static int getCombustible(ItemStack stack) {

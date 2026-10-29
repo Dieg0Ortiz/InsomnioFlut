@@ -84,8 +84,9 @@ No te agarran si estás en creativo/espectador, volando con élitros, dentro de 
 - Las pesadillas **evitan las zonas con luz ≥ 12**: no entran, huyen de ellas y no pueden agarrarte si estás parado en una.
 - **Farol de Vigilia:** sostenlo en cualquier mano y genera una zona segura de 6 bloques alrededor tuyo.
   - Gasta combustible mientras lo sostienes. Lleno dura 5 min; la barra del item muestra cuánto le queda.
-  - **Clic derecho** con polvo de glowstone en el inventario lo recarga (+75 s por polvo).
-  - Es una zona segura "mágica": no ilumina bloques. Si quieres que también alumbre, combínalo con un mod de luz dinámica.
+  - **Clic derecho al aire** con polvo de glowstone en el inventario lo recarga (+75 s por polvo).
+  - **Clic derecho sobre un bloque lo coloca**, de pie o colgado del techo como el farol vanilla. Colocado y con combustible da **luz 15** y la misma zona segura de 6 bloques, sin gastar combustible. Al romperlo (con cualquier herramienta, más rápido con pico) vuelve con el combustible que tenía. Clic derecho al farol colocado con polvo de glowstone en la mano lo recarga y lo enciende.
+  - **En la mano ilumina con shaders**: Iris toma la luz del bloque del item (15). Sin shaders, instala un mod de luz dinámica como LambDynamicLights; el mod trae `assets/insomnio/dynamiclights/item/farol_vigilia.json` para él.
 
 ### C) Curar el insomnio
 

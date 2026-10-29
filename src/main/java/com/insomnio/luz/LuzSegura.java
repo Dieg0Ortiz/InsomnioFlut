@@ -7,14 +7,14 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
-/** Luz que ahuyenta a las pesadillas: la del mundo más la zona segura de los Faroles de Vigilia encendidos. */
+/** Luz que ahuyenta a las pesadillas: la del mundo más la zona segura de los Faroles de Vigilia encendidos (en la mano o colocados). */
 public final class LuzSegura {
 	private LuzSegura() {
 	}
 
 	public static int nivelLuz(World mundo, Vec3d pos) {
 		int luz = mundo.getLightLevel(BlockPos.ofFloored(pos));
-		return dentroDeFarol(mundo, pos) ? Math.max(luz, 15) : luz;
+		return dentroDeFarol(mundo, pos) || FarolesColocados.cerca(mundo, pos, InsomnioConfig.get().radioFarol) ? Math.max(luz, 15) : luz;
 	}
 
 	public static boolean esSegura(World mundo, Vec3d pos) {

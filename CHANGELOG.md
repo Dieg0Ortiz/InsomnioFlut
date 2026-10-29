@@ -5,9 +5,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Añadido
+- **Farol de Vigilia colocable** (`insomnio:farol_vigilia`, bloque + block entity).
+  - Se coloca de pie o colgado, como el farol vanilla (usa sus modelos plantilla con textura propia).
+  - Encendido da luz 15 y la zona segura de `radioFarol` bloques. Las posiciones de los faroles cargados se registran con `ServerBlockEntityEvents`.
+  - Colocado no gasta combustible. Lo guarda en el block entity y la loot table lo copia de vuelta al item al romperlo.
+  - Clic derecho con polvo de glowstone lo recarga; partículas de end rod mientras está encendido.
+- **Luz en la mano con shaders.** El item ahora es un `BlockItem` y el estado por defecto del bloque es encendido (luz 15), que es lo que Iris usa para iluminar el item en la mano. Incluye `dynamiclights/item/farol_vigilia.json` para LambDynamicLights.
 - Receta de la **Pluma Onírica** (sin forma): pluma + fragmento de amatista + perla de ender. Antes solo caía de las pesadillas (12 %), así que el Atrapasueños casi no se podía craftear.
 - Pestaña del creativo **Insomnio** (`insomnio:insomnio`) con todos los objetos del mod; también siguen en sus pestañas vanilla.
 - Logros de receta (`advancements/recipes/misc/`): las recetas del Atrapasueños, la Pluma Onírica, el Farol de Vigilia y el Té de Valeriana aparecen en el libro de recetas al conseguir alguno de sus ingredientes.
+
+### Cambiado
+- **Texturas nuevas** para el Farol de Vigilia (encendido y apagado, item y bloque), la Pluma Onírica, el Té de Valeriana y el Atrapasueños, con más sombreado al estilo de los objetos vanilla.
+  - Siguen generándose desde código propio en `tools/GenerarTexturas.java`; no copian texturas de Minecraft.
+- La clave de traducción del farol pasa a `block.insomnio.farol_vigilia`.
 
 ### Corregido
 - Iconos del efecto en el orden correcto: el ojo abierto es Insomnio I y el ojo cerrado con las tres marcas es Insomnio III (estaban invertidos).

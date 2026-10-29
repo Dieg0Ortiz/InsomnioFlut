@@ -4,6 +4,7 @@ import com.insomnio.comando.InsomnioComando;
 import com.insomnio.config.InsomnioConfig;
 import com.insomnio.entidad.GeneradorPesadillas;
 import com.insomnio.entidad.MuertePorPesadilla;
+import com.insomnio.luz.FarolesColocados;
 import com.insomnio.red.InsomnioRed;
 import com.insomnio.registro.InsomnioBloques;
 import com.insomnio.registro.InsomnioEfectos;
@@ -37,6 +38,7 @@ public class Insomnio implements ModInitializer {
 		GeneradorPesadillas.registrar();
 		MuertePorPesadilla.registrar();
 		InsomnioRed.registrar();
+		FarolesColocados.registrar();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> InsomnioComando.registrar(dispatcher));
 	}
 }

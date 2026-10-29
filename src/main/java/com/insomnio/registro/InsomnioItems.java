@@ -20,7 +20,7 @@ public final class InsomnioItems {
 			new SpawnEggItem(InsomnioEntidades.PESADILLA, 0x1A0F2E, 0xB01030, new Item.Settings()));
 
 	public static final Item FAROL_VIGILIA = registrar("farol_vigilia",
-			new FarolVigiliaItem(new Item.Settings().maxCount(1)));
+			new FarolVigiliaItem(InsomnioBloques.FAROL_VIGILIA, new Item.Settings().maxCount(1)));
 
 	public static final Item PLUMA_ONIRICA = registrar("pluma_onirica",
 			new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
