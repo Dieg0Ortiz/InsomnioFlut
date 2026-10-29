@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 - Receta de la **Pluma Onírica** (sin forma): pluma + fragmento de amatista + perla de ender. Antes solo caía de las pesadillas (12 %), así que el Atrapasueños casi no se podía craftear.
+- Pestaña del creativo **Insomnio** (`insomnio:insomnio`) con todos los objetos del mod; también siguen en sus pestañas vanilla.
 - Logros de receta (`advancements/recipes/misc/`): las recetas del Atrapasueños, la Pluma Onírica, el Farol de Vigilia y el Té de Valeriana aparecen en el libro de recetas al conseguir alguno de sus ingredientes.
 
 ### Corregido

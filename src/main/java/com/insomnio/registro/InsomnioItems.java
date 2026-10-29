@@ -4,7 +4,11 @@ import com.insomnio.Insomnio;
 import com.insomnio.item.FarolVigiliaItem;
 import com.insomnio.item.TeValerianaItem;
 import net.minecraft.util.Rarity;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.text.Text;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.item.SpawnEggItem;
@@ -30,6 +34,20 @@ public final class InsomnioItems {
 	private static <T extends Item> T registrar(String nombre, T item) {
 		return Registry.register(Registries.ITEM, Insomnio.id(nombre), item);
 	}
+
+	/** Pestaña del creativo con todos los objetos del mod. */
+	public static final ItemGroup PESTANA = Registry.register(Registries.ITEM_GROUP, Insomnio.id("insomnio"),
+			FabricItemGroup.builder()
+					.displayName(Text.translatable("itemGroup.insomnio"))
+					.icon(() -> new ItemStack(PLUMA_ONIRICA))
+					.entries((contexto, entradas) -> {
+						entradas.add(FAROL_VIGILIA);
+						entradas.add(InsomnioBloques.ATRAPASUENOS_ITEM);
+						entradas.add(PLUMA_ONIRICA);
+						entradas.add(TE_VALERIANA);
+						entradas.add(HUEVO_PESADILLA);
+					})
+					.build());
 
 	public static void inicializar() {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entradas -> entradas.add(HUEVO_PESADILLA));

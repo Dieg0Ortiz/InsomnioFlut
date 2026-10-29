@@ -124,6 +124,8 @@ La **Pluma Onírica** se craftea (ver Recetas) o es un drop raro de las pesadill
 
 Todas las recetas aparecen en el libro de recetas al conseguir alguno de sus ingredientes.
 
+En creativo, todos los objetos del mod están juntos en la pestaña **Insomnio** (icono de la Pluma Onírica). También siguen en sus pestañas vanilla.
+
 **Té de Valeriana** (sin forma)
 Botella de agua + 2 flores pequeñas (cualquiera) + azúcar.
 
