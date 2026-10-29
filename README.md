@@ -36,7 +36,7 @@ El mod cuenta el tiempo que llevas sin dormir. El contador se guarda en tu jugad
 (1 día de Minecraft = 20 minutos reales.)
 
 - **Dormir** en una cama (al menos 5 s) o **morir** pone el contador en 0.
-- El insomnio es un **efecto de estado**, **Insomnio I / II / III**, como Velocidad o Fuerza. Aparece arriba a la derecha y en el inventario, con un icono por nivel (ojo cerrado con "Z" → ojo entrecerrado → ojo bien abierto) y duración ∞ mientras el contador lo mantenga.
+- El insomnio es un **efecto de estado**, **Insomnio I / II / III**, como Velocidad o Fuerza. Aparece arriba a la derecha y en el inventario, con un icono por nivel (ojo bien abierto → ojo entrecerrado → ojo cerrado con las tres marcas del III) y duración ∞ mientras el contador lo mantenga.
 - Los **efectos adicionales** (Lentitud, Fatiga de minería, Oscuridad, Náusea) se aplican aparte, según el nivel del Insomnio.
 - La **leche** quita el icono un instante, pero el contador vuelve a aplicar el efecto enseguida: solo dormir lo cura.
 - `/effect give @s insomnio:insomnio <segundos> <0-2>` da Insomnio temporal (amplificador 0 = I). Mientras dure, cuenta como ese nivel si es mayor que el del contador.

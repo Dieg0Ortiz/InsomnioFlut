@@ -2,6 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Corregido
+- Iconos del efecto en el orden correcto: el ojo abierto es Insomnio I y el ojo cerrado con las tres marcas es Insomnio III (estaban invertidos).
+
 ## [0.2.0] - 2026-10-28
 
 ### Cambiado
