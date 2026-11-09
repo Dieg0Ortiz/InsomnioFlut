@@ -1,5 +1,6 @@
 package com.insomnio.client.render;
 
+import com.insomnio.Insomnio;
 import com.insomnio.entidad.PesadillaEntity;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
@@ -12,18 +13,23 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.Nullable;
 
-/** Renderiza la pesadilla con el modelo del Subterranodon, translúcida y con una capa emisiva. */
+/**
+ * Renderiza la pesadilla translúcida y con una capa emisiva. Las texturas son archivos normales del mod, así que un
+ * resource pack puede reemplazarlas.
+ */
 public class PesadillaRenderer extends MobEntityRenderer<PesadillaEntity, PesadillaModelo> {
+	private static final Identifier TEXTURA = Insomnio.id("textures/entity/pesadilla.png");
+	private static final Identifier TEXTURA_EMISIVA = Insomnio.id("textures/entity/pesadilla_emisiva.png");
 	private static final float ESCALA = 1.15f;
 
 	public PesadillaRenderer(EntityRendererFactory.Context contexto) {
-		super(contexto, new PesadillaModelo(), 0f);
+		super(contexto, new PesadillaModelo(contexto.getPart(PesadillaModelo.CAPA)), 0f);
 		addFeature(new CapaEmisiva(this));
 	}
 
 	@Override
 	public Identifier getTexture(PesadillaEntity pesadilla) {
-		return TexturaPesadilla.base();
+		return TEXTURA;
 	}
 
 	@Override
@@ -49,11 +55,10 @@ public class PesadillaRenderer extends MobEntityRenderer<PesadillaEntity, Pesadi
 		@Override
 		public void render(MatrixStack matrices, VertexConsumerProvider proveedor, int luz, PesadillaEntity pesadilla,
 				float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
-			Identifier textura = TexturaPesadilla.emisiva();
-			if (textura == null || pesadilla.isInvisible()) {
+			if (pesadilla.isInvisible()) {
 				return;
 			}
-			getContextModel().renderOpaco(matrices, proveedor.getBuffer(RenderLayer.getEyes(textura)),
+			getContextModel().renderOpaco(matrices, proveedor.getBuffer(RenderLayer.getEyes(TEXTURA_EMISIVA)),
 					0xF000F0, OverlayTexture.DEFAULT_UV, 1f);
 		}
 	}

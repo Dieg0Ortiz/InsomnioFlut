@@ -2,7 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## [Sin publicar]
+## [0.3.0] - 2026-11-09
+
+### Eliminado
+- **Ya no depende de Alex's Caves ni de CodxLib.** Basta con Fabric API.
+  - Se quitaron la marioneta de cliente (`MarionetaSubterranodon`), el accessor mixin, la textura generada en tiempo de ejecución (`TexturaPesadilla`) y la descarga y verificación de jars en `build.gradle`.
 
 ### Añadido
 - **Farol de Vigilia colocable** (`insomnio:farol_vigilia`, bloque + block entity).
@@ -16,6 +20,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Logros de receta (`advancements/recipes/misc/`): las recetas del Atrapasueños, la Pluma Onírica, el Farol de Vigilia y el Té de Valeriana aparecen en el libro de recetas al conseguir alguno de sus ingredientes.
 
 ### Cambiado
+- **Licencia: GPL-3.0** (antes "All-Rights-Reserved"). Se añaden `LICENSE` y `CREDITOS.md`, que van dentro del jar.
+- **Modelo propio de la pesadilla** (`PesadillaModelo`): port a `ModelPart` vanilla de `SubterranodonModel` de Alex's Caves, con créditos a Alexthe668 y Noonyeyz.
+  - Misma geometría, puntos de giro, mapa UV y animaciones de vuelo.
+  - Reproduce el render de cría con el que siempre se vio (escala 0,35, cabeza 1,5×). Comprobado lado a lado con la versión anterior.
+- **Textura propia** `textures/entity/pesadilla.png` y `pesadilla_emisiva.png`, generada por `tools/GenerarTexturaPesadilla.java` sobre el mismo mapa UV. Ahora es un archivo normal que un resource pack puede reemplazar.
+- **Sonidos de la pesadilla:** eventos vanilla del phantom con tono grave, en lugar de los del Subterranodon.
 - **El Farol de Vigilia se fabrica vacío y apagado** (sin NBT = 0 de combustible). Hay que cargarlo con polvo de glowstone.
 - **Su luz depende del combustible.** El bloque usa la propiedad `level` (0–15) en lugar de `lit`.
   - `luz = ceil(15 · combustible / máximo)`, al menos 1 mientras quede algo.

@@ -2,7 +2,7 @@
 
 Mod para **Fabric 1.20.1** inspirado en el cambio de dificultad de las "pesadillas" del DEDsafio Minecraft 4: si no duermes, las pesadillas vienen por ti, te agarran, te suben al cielo y te sueltan.
 
-Las pesadillas usan el modelo y las animaciones del **Subterranodon de Alex's Caves**, con una textura espectral propia.
+Las pesadillas usan el modelo y las animaciones del **Subterranodon de Alex's Caves**, portados al mod (con créditos, bajo GPL-3.0) y con una textura espectral propia. **No hace falta instalar Alex's Caves.**
 
 > Es un mod de fans, sin relación con ElDed, Eufonia Studio ni los autores de Alex's Caves. La investigación sobre la mecánica original y las decisiones de diseño están en [`INVESTIGACION.md`](INVESTIGACION.md).
 
@@ -13,10 +13,8 @@ Las pesadillas usan el modelo y las animaciones del **Subterranodon de Alex's Ca
 | Minecraft | 1.20.1 |
 | Fabric Loader | ≥ 0.16.10 |
 | Fabric API | ≥ 0.92.11 |
-| [Alex's Caves Continued](https://modrinth.com/mod/alexs-caves-continued) | ≥ 1.1.3 (Fabric) |
-| [CodxLib](https://modrinth.com/mod/codxlib) | ≥ 1.6.0 (lo pide Alex's Caves) |
 
-El mod debe estar en el **servidor y en los clientes**.
+El mod no depende de ningún otro mod aparte de Fabric API. Debe estar en el **servidor y en los clientes**.
 
 ---
 
@@ -193,7 +191,7 @@ Se crea al iniciar el juego. Si falta alguna opción, se rellena con el valor po
 
 | Recurso | Qué cambia |
 |---|---|
-| `assets/insomnio/textures/entity/pesadilla.png` (+ `pesadilla_emisiva.png`, opcional) | Reemplaza la textura generada de la pesadilla. Usa el mapa UV del Subterranodon (256×256). |
+| `assets/insomnio/textures/entity/pesadilla.png` (+ `pesadilla_emisiva.png`, opcional) | Reemplaza la textura de la pesadilla. Usa el mapa UV del modelo (256×256, el mismo del Subterranodon). |
 | `assets/insomnio/sounds.json` | Eventos `ambiente.*` y `pesadilla.*`. |
 | `assets/insomnio/textures/mob_effect/insomnio.png`, `insomnio_2.png`, `insomnio_3.png` | Iconos del efecto Insomnio I, II y III (18×18). |
 | `assets/insomnio/textures/gui/vinieta.png` | La viñeta del HUD. |
@@ -210,15 +208,12 @@ Gradle 9.7.1 se ejecuta con **JDK 21 o superior**; el mod se compila a Java 17.
 ./gradlew runServer    # servidor de desarrollo
 ```
 
-- La primera vez, Gradle descarga a `libs/` los jars de Alex's Caves y CodxLib desde Modrinth y verifica su SHA-1. Esos jars **no** se suben al repositorio.
-- Las texturas del mod se generan con `java tools/GenerarTexturas.java`. Todo el pixel art está definido en ese archivo.
+- Las texturas de los objetos se generan con `java tools/GenerarTexturas.java` y la de la pesadilla con `java tools/GenerarTexturaPesadilla.java`. Todo el arte está definido en esos archivos.
 
 ## Créditos y licencias
 
-- **Alex's Caves Continued**, de Alexthe668, Noonyeyz y Codx.io: [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html). Se usa como **dependencia**: este mod no incluye su código ni sus assets.
-  - El modelo del Subterranodon se reutiliza desde su jar en tiempo de ejecución.
-  - La textura de la pesadilla se genera en tu cliente a partir de la silueta del mapa UV de AC, con una paleta propia.
-  - Los sonidos de la pesadilla referencian los eventos de sonido de AC.
-- **CodxLib**, de codx: MIT.
+- **Este mod se distribuye bajo [GPL-3.0](LICENSE)** (texto completo en `LICENSE`).
+- **Modelo y animaciones de la pesadilla:** portados de `SubterranodonModel` de [Alex's Caves](https://www.curseforge.com/minecraft/mc-mods/alexs-caves) (Alexthe668 y Noonyeyz; versión Fabric [Alex's Caves Continued](https://modrinth.com/mod/alexs-caves-continued) de Codx.io), con licencia GPL-3.0 / LGPL-3.0. Se modificaron el 2026-11-09 para usar `ModelPart` de vanilla en lugar de Citadel. Detalles en [`CREDITOS.md`](CREDITOS.md).
+- **No** se incluyen texturas ni sonidos de Alex's Caves: la textura de la pesadilla es propia (pintada por `tools/GenerarTexturaPesadilla.java` sobre el mismo mapa UV) y los sonidos son de Minecraft.
 - Técnica de agarre inspirada en [Phantasmic Flight](https://modrinth.com/mod/phantasmic-flight), de ThePotatoArchivist.
 - Inspiración: DEDsafio Minecraft 4, de ElDed / Eufonia Studio. Proyecto de fans no oficial.

@@ -43,7 +43,7 @@ No se encontró documentación pública suficiente sobre la mecánica exacta de 
   2. Un mixin en `PlayerEntity#shouldDismount` para que Shift no baje al jugador.
   3. `doInsomnia=false` al crear el mundo.
 
-## 3. Dependencia: Alex's Caves (Fabric)
+## 3. Dependencia: Alex's Caves (Fabric) — histórico, ver sección 4
 
 - El jar indicado es **Alex's Caves Continued 1.1.3 (Fabric 1.20.1)**: `id: alexscaves`, autores Alexthe668, Noonyeyz y Codx.io.
   - SHA-1 `73b5b2ce…f17fec76`, idéntico al publicado en [Modrinth](https://modrinth.com/mod/alexs-caves-continued).
@@ -82,3 +82,24 @@ No se encontró documentación pública suficiente sobre la mecánica exacta de 
    - Al recargar recursos, el cliente lee el mapa UV de AC y genera una textura nueva con **nuestra paleta**. De la textura de AC solo se usa la silueta (alfa) y la luminancia.
    - Encima va una capa emisiva propia.
    - Si un resource pack incluye `insomnio:textures/entity/pesadilla.png`, se usa esa en su lugar.
+
+## 4. Sin dependencia de Alex's Caves (2026-11-09)
+
+Para no obligar a instalar Alex's Caves (que añade todos sus biomas, mobs y objetos al modpack), el modelo se portó al mod.
+
+- **Licencia.**
+  - Alex's Caves original figura como **GPL-3.0** en CurseForge; Alex's Caves Continued, como **LGPL-3.0** (`COPYING` y `COPYING.LESSER` en su repo y su jar).
+  - Ninguna de las páginas da una licencia aparte para el arte, así que **no se copian texturas ni sonidos**. Solo se porta el código del modelo.
+  - Copiar ese código obliga a distribuir Insomnio bajo **GPL-3.0**, con el código fuente disponible y créditos. Ver `LICENSE` y `CREDITOS.md`.
+- **Port.** `PesadillaModelo` reproduce con `ModelPart` de vanilla las 16 piezas de `SubterranodonModel`: mismas cajas, puntos de giro, espejos y mapa UV 256×256.
+  - Citadel aplica las rotaciones en orden Z → Y → X, igual que `ModelPart` (`rotationZYX`), y el mapa UV de sus cajas es el mismo que el de `ModelPart.Cuboid`.
+  - Las ayudas de animación (`walk`, `flap`, `swing`, `bob`, `faceTarget`, `progressRotationPrev`) se reimplementaron con las mismas fórmulas.
+- **Hallazgo: la pesadilla siempre se vio como una cría.**
+  - `EntityModel.child` vale `true` por defecto. `LivingEntityRenderer` solo lo ajustaba en nuestro modelo envoltorio, así que el `SubterranodonModel` interno se dibujaba siempre con su render de cría: escala 0,35 y cabeza 1,5×.
+  - El port reproduce ese render para que se vea idéntica. Se comprobó con capturas de las dos versiones lado a lado, desde tres ángulos, en la misma posición.
+- **Textura propia.** `tools/GenerarTexturaPesadilla.java` recorre cada cara de cada caja con el mismo mapa UV que `ModelPart.Cuboid` y pinta cada píxel según su punto 3D:
+  - lomo oscuro y vientre más claro;
+  - membranas translúcidas con venas y borde irregular;
+  - cresta, aleta de la cola, ojos y dientes emisivos.
+- **Sonidos.** Los de la pesadilla pasan a ser eventos vanilla del phantom con tono grave, en lugar de los del Subterranodon.
+- Se quitaron la marioneta de cliente, el accessor mixin, la textura generada en tiempo de ejecución y la descarga de jars en `build.gradle`.

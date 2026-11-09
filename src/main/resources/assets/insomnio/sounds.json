@@ -62,7 +62,7 @@
 		"subtitle": "subtitulo.insomnio.pesadilla.ambiente",
 		"sounds": [
 			{
-				"name": "alexscaves:subterranodon_idle",
+				"name": "minecraft:entity.phantom.ambient",
 				"type": "event",
 				"pitch": 0.6
 			}
@@ -72,7 +72,7 @@
 		"subtitle": "subtitulo.insomnio.pesadilla.herida",
 		"sounds": [
 			{
-				"name": "alexscaves:subterranodon_hurt",
+				"name": "minecraft:entity.phantom.hurt",
 				"type": "event",
 				"pitch": 0.7
 			}
@@ -82,7 +82,7 @@
 		"subtitle": "subtitulo.insomnio.pesadilla.muerte",
 		"sounds": [
 			{
-				"name": "alexscaves:subterranodon_death",
+				"name": "minecraft:entity.phantom.death",
 				"type": "event",
 				"pitch": 0.6
 			}
@@ -92,7 +92,7 @@
 		"subtitle": "subtitulo.insomnio.pesadilla.chillido",
 		"sounds": [
 			{
-				"name": "alexscaves:subterranodon_attack",
+				"name": "minecraft:entity.phantom.bite",
 				"type": "event",
 				"pitch": 0.55
 			},
